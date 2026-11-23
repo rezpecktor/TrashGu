@@ -5,15 +5,14 @@ from flask_cors import CORS
 from flask_sqlalchemy import SQLAlchemy
 from werkzeug.security import generate_password_hash, check_password_hash
 from werkzeug.utils import secure_filename
+import keras
+import numpy as np
 import os
 import datetime
 import jwt
 from functools import wraps
 import logging
-import random
 from collections import Counter
-# import requests  # Hapus atau komentari ini
-# import numpy as np # Pertahankan ini untuk random choice
 
 app = Flask(__name__)
 CORS(app)
@@ -27,11 +26,17 @@ app.config['JWT_EXP_DELTA_SECONDS'] = 3600 * 24  # Token berlaku 24 jam
 instance_path = os.path.join(os.path.abspath(os.path.dirname(__file__)), 'instance')
 if not os.path.exists(instance_path):
     os.makedirs(instance_path)
-app.config['SQLALCHEMY_DATABASE_URI'] = f'sqlite:///{os.path.join(instance_path, "trashgu.db")}'
+app.config['SQLALCHEMY_DATABASE_URI'] = os.environ.get(
+    'TRASHGU_DATABASE_URI',
+    f'sqlite:///{os.path.join(instance_path, "trashgu.db")}'
+)
 app.config['SQLALCHEMY_TRACK_MODIFICATIONS'] = False
 db = SQLAlchemy(app)
 
-UPLOAD_FOLDER = os.path.join(instance_path, 'uploads')
+UPLOAD_FOLDER = os.environ.get(
+    'TRASHGU_UPLOAD_FOLDER',
+    os.path.join(instance_path, 'uploads')
+)
 if not os.path.exists(UPLOAD_FOLDER):
     os.makedirs(UPLOAD_FOLDER)
 app.config['UPLOAD_FOLDER'] = UPLOAD_FOLDER
@@ -62,6 +67,16 @@ HANDLING_SUGGESTIONS = {
     'trash': 'Jenis sampah ini umumnya tidak dapat didaur ulang. Buang sesuai dengan prosedur kebersihan dan jangan campur dengan sampah yang bisa didaur ulang.',
     'TIDAK DIKETAHUI': "Jenis sampah tidak dapat dikenali. Coba ambil gambar dengan lebih jelas atau dari sudut yang berbeda."
 }
+
+MODEL_PATH = os.path.join(os.path.abspath(os.path.dirname(__file__)), 'model', 'best_model.keras')
+
+try:
+    WASTE_MODEL = keras.models.load_model(MODEL_PATH, compile=False)
+    MODEL_LOAD_ERROR = None
+except Exception as model_load_exception:
+    WASTE_MODEL = None
+    MODEL_LOAD_ERROR = f"{type(model_load_exception).__name__}: {model_load_exception}"
+    app.logger.exception("Gagal memuat model klasifikasi dari %s", MODEL_PATH)
 
 # --- Database Models ---
 class User(db.Model):
@@ -122,33 +137,52 @@ def token_required(f):
         return f(current_user, *args, **kwargs)
     return decorated
 
-# --- Fungsi Prediksi ML (Sekarang Dummy Classifier) ---
-# HUGGING_FACE_API_URL = "https://api-inference.huggingface.co/models/PebriA/trashgu-classification-model" # Hapus/komentari
-# HUGGING_FACE_API_KEY = "hf_YOUR_API_TOKEN_HERE" # Hapus/komentari
-
+# --- Fungsi Prediksi ML ---
 def predict_image(image_path):
-    # Tidak perlu membaca gambar atau memanggil API eksternal lagi
-    # Langsung kembalikan hasil dummy
-    
-    # Pilih label spesifik secara acak dari CLASS_LABELS
-    predicted_label_specific = random.choice(CLASS_LABELS) 
-    
-    # Tentukan confidence acak
-    raw_confidence = random.uniform(0.50, 0.98) 
-    
-    is_anomaly = False # Selalu False untuk dummy
-    
-    # Remap ke kategori utama (ORGANIK, ANORGANIK, RESIDU)
-    main_category = REMAP_DICT.get(predicted_label_specific, 'RESIDU')
-    
-    # Gunakan simulasi akurasi Anda
-    simulated_accuracy = 0.50 + (raw_confidence * (0.98 - 0.50))
-    
-    suggestions = [HANDLING_SUGGESTIONS.get(predicted_label_specific, HANDLING_SUGGESTIONS['TIDAK DIKETAHUI'])]
-    
-    app.logger.info(f"DEBUG: Returning dummy prediction: {predicted_label_specific} (Category: {main_category})")
-    
-    return main_category, predicted_label_specific, simulated_accuracy, suggestions, None # Tidak ada error_msg
+    if WASTE_MODEL is None:
+        error_message = f"Model klasifikasi gagal dimuat: {MODEL_LOAD_ERROR}"
+        app.logger.error(error_message)
+        return None, None, None, [], error_message
+
+    try:
+        image = keras.utils.load_img(image_path, color_mode='rgb', target_size=(150, 150))
+        image_array = keras.utils.img_to_array(image).astype('float32')
+        image_batch = np.expand_dims(image_array / 255.0, axis=0)
+
+        predictions = np.asarray(WASTE_MODEL.predict(image_batch, verbose=0))
+        expected_shape = (1, len(CLASS_LABELS))
+        if predictions.shape != expected_shape:
+            raise ValueError(
+                f"Bentuk output model {predictions.shape}, seharusnya {expected_shape}."
+            )
+        if not np.all(np.isfinite(predictions)):
+            raise ValueError("Output model mengandung nilai yang tidak valid.")
+
+        predicted_index = int(np.argmax(predictions[0]))
+        predicted_label_specific = CLASS_LABELS[predicted_index]
+        accuracy = float(predictions[0][predicted_index])
+        main_category = REMAP_DICT.get(predicted_label_specific, 'RESIDU')
+        suggestions = [
+            HANDLING_SUGGESTIONS.get(
+                predicted_label_specific,
+                HANDLING_SUGGESTIONS['TIDAK DIKETAHUI']
+            )
+        ]
+
+        app.logger.info(
+            "Prediksi model: %s (kategori: %s, skor: %.6f)",
+            predicted_label_specific,
+            main_category,
+            accuracy
+        )
+        return main_category, predicted_label_specific, accuracy, suggestions, None
+    except Exception as inference_exception:
+        error_message = (
+            "Inferensi model gagal: "
+            f"{type(inference_exception).__name__}: {inference_exception}"
+        )
+        app.logger.exception(error_message)
+        return None, None, None, [], error_message
 
 # --- API Endpoints ---
 @app.route('/api/register', methods=['POST'])
@@ -228,7 +262,7 @@ def klasifikasi_sampah_authenticated(current_user):
     if file.filename == '' or not allowed_file(file.filename):
         return jsonify({"error": "File tidak valid atau tidak diizinkan"}), 400
     
-    # Simpan file secara sementara untuk dikirim ke dummy classifier
+    # Simpan file secara sementara untuk inferensi model
     original_filename = secure_filename(file.filename)
     timestamp_str = datetime.datetime.now().strftime("%Y%m%d%H%M%S%f")
     unique_filename = f"{timestamp_str}_{original_filename}"
@@ -241,26 +275,24 @@ def klasifikasi_sampah_authenticated(current_user):
         app.logger.error(f"Failed to save file: {e}")
         return jsonify({"error": "Gagal menyimpan file gambar"}), 500
 
-    # Panggil fungsi prediksi yang sekarang mengembalikan hasil dummy
+    # Jalankan inferensi model
     main_category, specific_category, accuracy, suggestions, error_msg = predict_image(file_path)
-    
-    # Hapus file sementara setelah prediksi (untuk menjaga kuota disk)
-    if os.path.exists(file_path):
-        try:
-            os.remove(file_path)
-            app.logger.info(f"Temporary file {file_path} removed after classification.")
-        except Exception as e_remove:
-            app.logger.error(f"Failed to remove temp file {file_path}: {e_remove}")
 
     if error_msg:
+        if os.path.exists(file_path):
+            try:
+                os.remove(file_path)
+                app.logger.info(f"Uploaded file {file_path} removed after prediction failure.")
+            except Exception as e_remove:
+                app.logger.error(f"Failed to remove uploaded file {file_path}: {e_remove}")
         return jsonify({"error": error_msg, "error_code": "PREDICTION_FAILED"}), 500
-    
+
     # Simpan riwayat ke database (hanya untuk authenticated users)
     try:
         new_history = ClassificationHistory(
             user_id=current_user.id,
             filename=original_filename,
-            image_url=image_access_url, # URL ini akan merujuk ke file yang diupload (sudah dihapus), jadi ini mungkin perlu disesuaikan jika gambar tidak disimpan permanen
+            image_url=image_access_url,
             classification_result=main_category,
             accuracy=accuracy,
             specific_name=specific_category.capitalize(),
@@ -270,6 +302,12 @@ def klasifikasi_sampah_authenticated(current_user):
         db.session.commit()
     except Exception as e:
         db.session.rollback()
+        if os.path.exists(file_path):
+            try:
+                os.remove(file_path)
+                app.logger.info(f"Uploaded file {file_path} removed after history commit failure.")
+            except Exception as e_remove:
+                app.logger.error(f"Failed to remove uploaded file {file_path}: {e_remove}")
         app.logger.error(f"Failed to save history: {e}")
         return jsonify({"error": "Gagal menyimpan riwayat ke database."}), 500
 
@@ -301,7 +339,7 @@ def klasifikasi_sampah_guest():
     
     try:
         file.save(file_path)
-        # Prediksi gambar (dummy)
+        # Jalankan inferensi model
         main_category, specific_category, accuracy, suggestions, error_msg = predict_image(file_path)
         
         if error_msg:

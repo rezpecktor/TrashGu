@@ -36,38 +36,214 @@ main {
     </style>
 </head>
 <body class="trashgu-ui font-sans text-[#202A25] bg-[#F6F5EF]">
-    <header class="sticky top-0 z-40 border-b border-[#D7DED5] bg-[#F6F5EF]/95 backdrop-blur-sm">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 flex items-center justify-between">
-          <!-- Logo -->
-          <div class="flex items-center gap-2">
-            <a href="./index.html" class="inline-flex min-h-11 items-center rounded-md">
-              <img src="./assets/images/logo.png" alt="TrashGu" width="160" height="53" class="h-9 w-auto" />
+    <header class="trashgu-site-header">
+      <div class="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-2.5 sm:px-6 lg:px-8">
+        <a
+          href="./index.html"
+          class="inline-flex min-h-11 min-w-11 shrink-0 items-center rounded-md py-1"
+          aria-label="Beranda TrashGu"
+        >
+          <img src="./assets/images/logo.png" alt="TrashGu" width="160" height="53" class="h-9 w-auto" />
+        </a>
+
+        <nav
+          class="hidden flex-1 items-center justify-center gap-5 text-sm lg:flex lg:gap-7"
+          aria-label="Navigasi utama"
+        >
+          <a href="./index.html" id="nav-beranda" data-nav-key="beranda" class="trashgu-nav-link">Beranda</a>
+          <a href="./index.html#tentang" data-nav-key="tentang" class="trashgu-nav-link">Tentang</a>
+          <a href="./index.html#fitur" data-nav-key="fitur" class="trashgu-nav-link">Fitur</a>
+          <a href="./klasifikasi.html" id="nav-klasifikasi" data-nav-key="klasifikasi" class="trashgu-nav-link">Klasifikasi</a>
+          <a href="./index.html#artikel" data-nav-key="artikel" class="trashgu-nav-link">Artikel</a>
+          <a href="./tim-teknologi.html" id="nav-tim-teknologi" data-nav-key="tim-teknologi" class="trashgu-nav-link">Tim &amp; Teknologi</a>
+        </nav>
+
+        <div class="flex items-center gap-2">
+          <div id="nav-auth-guest" class="flex items-center gap-2 text-sm">
+            <a
+              href="./registrasi.html"
+              id="nav-daftar-button"
+              class="hidden min-h-11 items-center rounded-md px-3 font-semibold text-[#244C3D] underline decoration-1 underline-offset-4 hover:text-[#163329] sm:inline-flex"
+            >
+              Daftar
+            </a>
+            <a
+              href="./login.html"
+              id="nav-masuk-button"
+              class="trashgu-cta-button inline-flex min-h-11 items-center rounded-lg bg-[#244C3D] px-4 font-semibold text-white hover:bg-[#163329]"
+            >
+              Masuk
             </a>
           </div>
-          
-          <!-- Menu Pengguna (Login/Daftar atau Dropdown Profil) -->
-          <div class="flex items-center">
-              <div id="nav-auth-guest-hasil" class="flex items-center gap-3 text-sm">
-                <a href="./registrasi.html" class="inline-flex min-h-11 items-center px-2 font-semibold text-[#244C3D] underline underline-offset-4">Daftar</a>
-                <a href="./login.html" class="inline-flex min-h-11 items-center rounded-lg bg-[#244C3D] px-4 font-semibold text-white hover:bg-[#18392D]">Masuk</a>
-              </div>
-              <div id="nav-auth-user-hasil" class="hidden relative">
-                  <button id="user-profile-button-hasil" type="button" class="flex min-h-11 items-center rounded-lg px-2 text-sm hover:bg-[#DDE8DB]" aria-expanded="false" aria-controls="user-profile-dropdown-hasil">
-                      <span class="sr-only">Buka menu pengguna</span>
-                      <img class="h-8 w-8 rounded-full object-cover" src="https://placehold.co/40x40/A0AEC0/FFFFFF?text=U" alt="Avatar pengguna" width="40" height="40" id="navbar-user-avatar-hasil">
-                      <span id="navbar-user-name-short-hasil" class="hidden sm:inline-block ml-2 text-gray-700 font-medium">User</span>
-                      <svg class="hidden sm:inline-block ml-1 h-4 w-4 text-gray-600" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor">
-                          <path fill-rule="evenodd" d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z" clip-rule="evenodd" />
-                      </svg>
-                  </button>
-                  <div id="user-profile-dropdown-hasil" class="profile-dropdown trashgu-panel hidden w-52 rounded-lg p-1 shadow-lg">
-                      <a href="./dashboard.html" class="block px-4 py-2 text-sm text-gray-700 hover:bg-slate-100 hover:text-custom-green">Dashboard</a>
-                      <a href="./klasifikasi.html" class="block px-4 py-2 text-sm text-gray-700 hover:bg-slate-100 hover:text-custom-green">Klasifikasi Baru</a>
-                      <button id="navbar-logout-button-hasil" type="button" class="block min-h-11 w-full rounded-md px-4 py-2 text-left text-sm font-semibold text-[#8B2923] hover:bg-[#FFF3F1]">Keluar</button>
-                  </div>
-              </div>
+
+          <div id="nav-auth-user" class="trashgu-profile-control hidden">
+            <button
+              id="user-profile-button"
+              type="button"
+              class="trashgu-profile-trigger"
+              aria-expanded="false"
+              aria-controls="user-profile-dropdown"
+            >
+              <span class="sr-only">Buka menu pengguna</span>
+              <img
+                class="hidden h-8 w-8 rounded-full object-cover"
+                alt="Avatar pengguna"
+                width="32"
+                height="32"
+                id="navbar-user-avatar"
+              />
+              <span
+                id="navbar-user-avatar-fallback"
+                class="trashgu-avatar-fallback h-8 w-8 text-xs"
+                aria-hidden="true"
+              >
+                U
+              </span>
+              <span id="navbar-user-name-short" class="hidden font-semibold text-[#202A25] sm:inline-block">User</span>
+              <svg
+                class="hidden h-4 w-4 text-[#405047] sm:inline-block"
+                xmlns="http://www.w3.org/2000/svg"
+                viewBox="0 0 20 20"
+                fill="currentColor"
+                aria-hidden="true"
+              >
+                <path
+                  fill-rule="evenodd"
+                  d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z"
+                  clip-rule="evenodd"
+                />
+              </svg>
+            </button>
+            <div
+              id="user-profile-dropdown"
+              class="trashgu-profile-dropdown hidden"
+            >
+              <a
+                href="./dashboard.html"
+                class="flex min-h-11 items-center rounded-lg px-3.5 py-2.5 text-sm font-medium text-[#202A25] hover:bg-[#DDE8DB]"
+              >
+                Dashboard
+              </a>
+              <a
+                href="./dashboard.html#pengaturan"
+                id="nav-profile-link"
+                class="flex min-h-11 items-center rounded-lg px-3.5 py-2.5 text-sm font-medium text-[#202A25] hover:bg-[#DDE8DB]"
+              >
+                Profil akun
+              </a>
+              <button
+                id="navbar-logout-button"
+                type="button"
+                class="flex min-h-11 w-full items-center rounded-lg px-3.5 py-2.5 text-left text-sm font-semibold text-[#8B2923] hover:bg-[#FFF3F1]"
+              >
+                Keluar
+              </button>
+            </div>
           </div>
+
+          <button
+            id="mobile-menu-button"
+            type="button"
+            class="inline-flex min-h-11 items-center gap-1.5 rounded-lg border border-[#244C3D]/30 bg-white px-3 text-sm font-semibold text-[#244C3D] hover:bg-[#DDE8DB] lg:hidden"
+            aria-label="Buka navigasi"
+            aria-expanded="false"
+            aria-controls="mobile-menu"
+          >
+            <svg class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h12"></path>
+            </svg>
+            <span>Menu</span>
+          </button>
         </div>
+      </div>
+
+      <div id="mobile-menu" class="hidden border-t border-[#244C3D]/20 bg-[#F6F5EF] px-4 py-4 shadow-md lg:hidden">
+        <nav class="grid gap-1" aria-label="Navigasi mobile">
+          <a
+            href="./index.html"
+            data-nav-key="beranda"
+            class="trashgu-mobile-nav-link mobile-nav-beranda flex min-h-11 items-center rounded-lg px-3 py-2.5 font-semibold text-[#202A25] hover:bg-[#DDE8DB]"
+          >
+            Beranda
+          </a>
+          <a
+            href="./index.html#tentang"
+            data-nav-key="tentang"
+            class="trashgu-mobile-nav-link flex min-h-11 items-center rounded-lg px-3 py-2.5 font-semibold text-[#202A25] hover:bg-[#DDE8DB]"
+          >
+            Tentang
+          </a>
+          <a
+            href="./index.html#fitur"
+            data-nav-key="fitur"
+            class="trashgu-mobile-nav-link flex min-h-11 items-center rounded-lg px-3 py-2.5 font-semibold text-[#202A25] hover:bg-[#DDE8DB]"
+          >
+            Fitur
+          </a>
+          <a
+            href="./klasifikasi.html"
+            data-nav-key="klasifikasi"
+            class="trashgu-mobile-nav-link mobile-nav-klasifikasi flex min-h-11 items-center rounded-lg px-3 py-2.5 font-semibold text-[#202A25] hover:bg-[#DDE8DB]"
+          >
+            Klasifikasi
+          </a>
+          <a
+            href="./index.html#artikel"
+            data-nav-key="artikel"
+            class="trashgu-mobile-nav-link flex min-h-11 items-center rounded-lg px-3 py-2.5 font-semibold text-[#202A25] hover:bg-[#DDE8DB]"
+          >
+            Artikel
+          </a>
+          <a
+            href="./tim-teknologi.html"
+            data-nav-key="tim-teknologi"
+            class="trashgu-mobile-nav-link mobile-nav-tim-teknologi flex min-h-11 items-center rounded-lg px-3 py-2.5 font-semibold text-[#202A25] hover:bg-[#DDE8DB]"
+          >
+            Tim &amp; Teknologi
+          </a>
+        </nav>
+
+        <div id="mobile-nav-auth-guest" class="mt-4 grid grid-cols-2 gap-2 border-t border-[#D7DED5] pt-4">
+          <a
+            href="./registrasi.html"
+            class="flex min-h-11 items-center justify-center rounded-lg border border-[#244C3D] font-semibold text-[#244C3D] hover:bg-[#DDE8DB]"
+          >
+            Daftar
+          </a>
+          <a
+            href="./login.html"
+            class="flex min-h-11 items-center justify-center rounded-lg bg-[#244C3D] font-semibold text-white hover:bg-[#163329]"
+          >
+            Masuk
+          </a>
+        </div>
+
+        <div id="mobile-nav-auth-user" class="mt-4 hidden grid gap-2 border-t border-[#D7DED5] pt-4">
+          <span class="px-2 py-1 text-sm text-[#405047]">
+            Halo, <strong id="mobile-navbar-user-name" class="text-[#202A25]">User</strong>
+          </span>
+          <a
+            href="./dashboard.html"
+            class="flex min-h-11 items-center justify-center rounded-lg border border-[#244C3D]/40 font-semibold text-[#244C3D] hover:bg-[#DDE8DB]"
+          >
+            Dashboard
+          </a>
+          <a
+            href="./dashboard.html#pengaturan"
+            id="mobile-nav-profile-link"
+            class="flex min-h-11 items-center justify-center rounded-lg border border-[#244C3D]/40 font-semibold text-[#244C3D] hover:bg-[#DDE8DB]"
+          >
+            Profil akun
+          </a>
+          <button
+            id="mobile-navbar-logout-button"
+            type="button"
+            class="min-h-11 rounded-lg border border-[#8B2923]/50 font-semibold text-[#8B2923] hover:bg-[#FFF3F1]"
+          >
+            Keluar
+          </button>
+        </div>
+      </div>
     </header>
 
 
@@ -122,107 +298,6 @@ main {
                     <p class="mt-3 text-[#526159]">${message}</p>
                     <a href="./klasifikasi.html" class="mt-6 inline-flex min-h-11 items-center font-semibold text-[#244C3D] underline underline-offset-4">Kembali ke klasifikasi</a>
                 </div>`;
-        }
-
-                   const navAuthGuest = document.getElementById('nav-auth-guest-hasil');
-        const navAuthUser = document.getElementById('nav-auth-user-hasil');
-        const userProfileButton = document.getElementById('user-profile-button-hasil');
-        const userProfileDropdown = document.getElementById('user-profile-dropdown-hasil');
-        const navbarUserAvatar = document.getElementById('navbar-user-avatar-hasil');
-        const navbarUserNameShort = document.getElementById('navbar-user-name-short-hasil');
-        const dropdownUserNameFull = document.getElementById('dropdown-user-name-full-hasil');
-        const navbarLogoutButton = document.getElementById('navbar-logout-button-hasil');
-
-        const mobileMenuButton = document.getElementById('mobile-menu-button-hasil');
-        const mobileMenu = document.getElementById('mobile-menu-hasil');
-        const mobileNavAuthGuest = document.getElementById('mobile-nav-auth-guest-hasil');
-        const mobileNavAuthUser = document.getElementById('mobile-nav-auth-user-hasil');
-        const mobileNavbarUserName = document.getElementById('mobile-navbar-user-name-hasil');
-        const mobileNavbarLogoutButton = document.getElementById('mobile-navbar-logout-button-hasil');
-
-        let authTokenHasil = localStorage.getItem('authToken');
-        let currentUserHasil = null;
-        const currentUserStringHasil = localStorage.getItem('currentUser');
-
-        if (currentUserStringHasil) {
-            try {
-                currentUserHasil = JSON.parse(currentUserStringHasil);
-            } catch (e) {
-                console.error("Gagal parse currentUser dari localStorage (hasil):", e);
-                localStorage.removeItem('authToken');
-                localStorage.removeItem('currentUser');
-                authTokenHasil = null; 
-            }
-        }
-         if (authTokenHasil && !currentUserHasil) { 
-            localStorage.removeItem('authToken');
-            authTokenHasil = null;
-        }
-
-        function updateAuthStateUIHasil() {
-            authTokenHasil = localStorage.getItem('authToken');
-            const storedUserHasil = localStorage.getItem('currentUser');
-            currentUserHasil = storedUserHasil ? JSON.parse(storedUserHasil) : null;
-
-            if (authTokenHasil && currentUserHasil) {
-                if (navAuthGuest) navAuthGuest.classList.add('hidden');
-                if (navAuthUser) navAuthUser.classList.remove('hidden');
-                if (mobileNavAuthGuest) mobileNavAuthGuest.classList.add('hidden');
-                if (mobileNavAuthUser) mobileNavAuthUser.classList.remove('hidden');
-
-                const displayName = currentUserHasil.namaPengguna || currentUserHasil.email.split('@')[0];
-                if (navbarUserAvatar) navbarUserAvatar.src = `https://ui-avatars.com/api/?name=${encodeURIComponent(displayName)}&background=3F7D58&color=fff&size=32&bold=true&rounded=true`;
-                if (navbarUserNameShort) navbarUserNameShort.textContent = displayName;
-                if (dropdownUserNameFull) dropdownUserNameFull.textContent = currentUserHasil.namaPengguna || currentUserHasil.email;
-                if (mobileNavbarUserName) mobileNavbarUserName.textContent = displayName;
-            } else {
-                if (navAuthGuest) navAuthGuest.classList.remove('hidden');
-                if (navAuthUser) navAuthUser.classList.add('hidden');
-                if (mobileNavAuthGuest) mobileNavAuthGuest.classList.remove('hidden');
-                if (mobileNavAuthUser) mobileNavAuthUser.classList.add('hidden');
-            }
-        }
-        updateAuthStateUIHasil();
-
-        if (userProfileButton && userProfileDropdown) {
-            userProfileButton.addEventListener('click', (event) => {
-                event.stopPropagation();
-                userProfileDropdown.classList.toggle('hidden');
-                userProfileButton.setAttribute('aria-expanded', String(!userProfileDropdown.classList.contains('hidden')));
-            });
-            document.addEventListener('click', (event) => {
-                if (userProfileButton && !userProfileButton.contains(event.target) && userProfileDropdown && !userProfileDropdown.contains(event.target)) {
-                    userProfileDropdown.classList.add('hidden');
-                    userProfileButton.setAttribute('aria-expanded', 'false');
-                }
-            });
-            document.addEventListener('keydown', (event) => {
-                if (event.key === 'Escape' && !userProfileDropdown.classList.contains('hidden')) {
-                    userProfileDropdown.classList.add('hidden');
-                    userProfileButton.setAttribute('aria-expanded', 'false');
-                    userProfileButton.focus();
-                }
-            });
-        }
-        
-        function handleLogoutHasil() {
-            localStorage.removeItem('authToken');
-            localStorage.removeItem('currentUser');
-            authTokenHasil = null; 
-            currentUserHasil = null; 
-            updateAuthStateUIHasil(); 
-        }
-
-        if (navbarLogoutButton) navbarLogoutButton.addEventListener('click', handleLogoutHasil);
-        if (mobileNavbarLogoutButton) mobileNavbarLogoutButton.addEventListener('click', handleLogoutHasil);
-        
-        if (mobileMenuButton && mobileMenu) {
-            mobileMenuButton.addEventListener('click', () => {
-                mobileMenu.classList.toggle('hidden');
-                // Karena navbar utama dihilangkan, menu mobile hanya untuk auth
-                // Pastikan hanya auth yang relevan yang tampil di mobile menu
-                updateAuthStateUIHasil(); // Panggil lagi untuk memastikan konsistensi
-            });
         }
 
         function displayResults(data, imageUrl) {

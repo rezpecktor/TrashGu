@@ -68,3 +68,343 @@ body {
 .gradient-card-jelas {
   background-image: linear-gradient(to bottom, #3F7D58, #2c553c); /* Dari custom-green ke variasi yang sedikit lebih gelap lagi */
 }
+
+/* --- Shared Public Site Header & Profile Control (.trashgu-site-header / .trashgu-profile-control) --- */
+.trashgu-site-header {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  border-bottom: 1px solid rgba(36, 76, 61, 0.2);
+  background-color: rgba(246, 245, 239, 0.95);
+  backdrop-filter: blur(4px);
+  color: #202a25;
+}
+
+.trashgu-site-header :where(button, a[href]):not(:disabled) {
+  cursor: pointer;
+}
+
+.trashgu-site-header :where(button, a[href]):focus-visible,
+.trashgu-profile-control :where(button, a[href]):focus-visible {
+  outline: 2px solid #244c3d;
+  outline-offset: 3px;
+}
+
+.trashgu-site-header .trashgu-nav-link {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 0.25rem;
+  color: #35443c;
+  font-weight: 500;
+  transition: color 180ms ease;
+}
+
+.trashgu-site-header .trashgu-nav-link::after {
+  content: '';
+  position: absolute;
+  left: 0.25rem;
+  right: 0.25rem;
+  bottom: 8px;
+  height: 2px;
+  background-color: #244c3d;
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.trashgu-site-header .trashgu-nav-link:hover,
+.trashgu-site-header .trashgu-nav-link:focus-visible,
+.trashgu-site-header .trashgu-nav-link.is-active,
+.trashgu-site-header .trashgu-nav-link[aria-current] {
+  color: #1b3b2f;
+}
+
+.trashgu-site-header .trashgu-nav-link.is-active,
+.trashgu-site-header .trashgu-nav-link[aria-current] {
+  font-weight: 700;
+}
+
+.trashgu-site-header .trashgu-nav-link:hover::after,
+.trashgu-site-header .trashgu-nav-link:focus-visible::after,
+.trashgu-site-header .trashgu-nav-link.is-active::after,
+.trashgu-site-header .trashgu-nav-link[aria-current]::after {
+  transform: scaleX(1);
+}
+
+.trashgu-site-header .trashgu-mobile-nav-link.is-active,
+.trashgu-site-header .trashgu-mobile-nav-link[aria-current] {
+  background-color: #dde8db;
+  color: #1b3b2f;
+  font-weight: 700;
+}
+
+.trashgu-site-header .trashgu-cta-button {
+  transition: background-color 180ms ease, transform 200ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.trashgu-site-header .trashgu-cta-button:hover {
+  transform: translateY(-1px);
+}
+
+.trashgu-site-header .trashgu-cta-button:active {
+  transform: translateY(0);
+}
+
+.trashgu-profile-control {
+  position: relative;
+}
+
+.trashgu-profile-control .trashgu-profile-trigger {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  gap: 0.5rem;
+  border-radius: 0.5rem;
+  border: 1px solid #d7ded5;
+  background-color: #ffffff;
+  padding: 0 0.625rem;
+  font-size: 0.875rem;
+  color: #202a25;
+  transition: background-color 180ms ease, border-color 180ms ease;
+}
+
+.trashgu-profile-control .trashgu-profile-trigger:hover {
+  background-color: #dde8db;
+  border-color: #b7c8b5;
+}
+
+.trashgu-profile-control .trashgu-profile-dropdown {
+  position: absolute;
+  right: 0;
+  top: 100%;
+  margin-top: 0.5rem;
+  z-index: 50;
+  width: 14rem;
+  border: 1px solid #d7ded5;
+  background-color: #ffffff;
+  border-radius: 0.75rem;
+  padding: 0.375rem;
+  box-shadow: 0 10px 15px -3px rgba(32, 42, 37, 0.1), 0 4px 6px -4px rgba(32, 42, 37, 0.1);
+}
+
+.trashgu-avatar-fallback {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 9999px;
+  background-color: #244c3d;
+  color: #ffffff;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  user-select: none;
+  flex-shrink: 0;
+}
+
+.trashgu-avatar-fallback.hidden,
+.trashgu-profile-control .trashgu-profile-dropdown.hidden {
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .trashgu-site-header *,
+  .trashgu-profile-control * {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}
+
+/* --- Scoped Styles for Home Page Redesign (.home-page only) --- */
+.home-page {
+  background-color: #f6f5ef;
+  color: #202a25;
+}
+
+.home-page .home-display {
+  font-size: clamp(2.5rem, 6.2vw, 5.15rem);
+  line-height: 1.02;
+  letter-spacing: -0.03em;
+}
+
+.home-page .home-section-title {
+  font-size: clamp(1.85rem, 3.6vw, 3.15rem);
+  line-height: 1.08;
+  letter-spacing: -0.025em;
+}
+
+.home-page .home-step-numeral {
+  font-size: clamp(2.75rem, 5vw, 4.5rem);
+  line-height: 0.92;
+  letter-spacing: -0.04em;
+}
+
+.home-page .home-hero-stage {
+  background-color: #1b3b2f;
+  box-shadow: 12px 12px 0 0 #dde8db;
+}
+
+@media (max-width: 639px) {
+  .home-page .home-hero-stage {
+    box-shadow: 6px 6px 0 0 #dde8db;
+  }
+}
+
+.home-page .home-nav-link {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 0.25rem;
+  color: #35443c;
+  transition: color 180ms ease;
+}
+
+.home-page .home-nav-link::after {
+  content: '';
+  position: absolute;
+  left: 0.25rem;
+  right: 0.25rem;
+  bottom: 8px;
+  height: 2px;
+  background-color: #244c3d;
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.home-page .home-nav-link:hover,
+.home-page .home-nav-link:focus-visible {
+  color: #1b3b2f;
+}
+
+.home-page .home-nav-link:hover::after,
+.home-page .home-nav-link:focus-visible::after,
+.home-page .home-nav-link.font-semibold.text-\[\#3F7D58\]::after {
+  transform: scaleX(1);
+}
+
+.home-page .home-nav-link.text-\[\#3F7D58\] {
+  color: #1b3b2f !important;
+}
+
+.home-page .home-cta-primary {
+  transition: background-color 180ms ease, transform 200ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.home-page .home-cta-primary:hover {
+  transform: translateY(-2px);
+}
+
+.home-page .home-cta-primary:active {
+  transform: translateY(0);
+}
+
+.home-page .home-feature-row {
+  transition: background-color 200ms ease, padding-left 220ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.home-page .home-feature-row:hover {
+  background-color: rgba(221, 232, 219, 0.42);
+}
+
+.home-page .home-article-media img {
+  transition: transform 360ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.home-page .home-article-card:hover .home-article-media img {
+  transform: scale(1.03);
+}
+
+.home-page #scrollToTopBtn {
+  transition: opacity 220ms ease, visibility 220ms ease, transform 200ms ease;
+}
+
+.home-page #scrollToTopBtn.visibility-hidden {
+  visibility: hidden;
+}
+
+.home-page #scrollToTopBtn.visibility-visible {
+  visibility: visible;
+}
+
+.home-page .profile-dropdown {
+  position: absolute;
+  right: 0;
+  top: 100%;
+  margin-top: 0.5rem;
+  z-index: 50;
+}
+
+.home-page footer :where(a[href], button):focus-visible,
+.home-page #tentang :where(a[href], button):focus-visible {
+  outline: 2px solid #ffffff;
+  outline-offset: 3px;
+}
+
+/* --- Scoped Styles for Dashboard Redesign (.dashboard-page only) --- */
+.dashboard-page {
+  background-color: #f6f5ef;
+  color: #202a25;
+}
+
+.dashboard-page #dashboard-sidebar {
+  background-color: #163329;
+  color: #ffffff;
+  transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.dashboard-page #dashboard-sidebar :where(a[href], button):focus-visible {
+  outline: 2px solid #ffffff;
+  outline-offset: 2px;
+}
+
+.dashboard-page .sidebar-item {
+  position: relative;
+  border-left: 3px solid transparent;
+  transition: background-color 160ms ease, color 160ms ease, border-color 160ms ease;
+}
+
+.dashboard-page .sidebar-item.active,
+.dashboard-page .sidebar-item[aria-current="page"] {
+  background-color: rgba(255, 255, 255, 0.14);
+  border-left-color: #dde8db;
+  color: #ffffff;
+  font-weight: 700;
+}
+
+.dashboard-page .sidebar-item.sidebar-cta {
+  border-left-color: transparent;
+}
+
+.dashboard-page .dash-thumb-fallback {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background-color: #eceae0;
+  border: 1px dashed #aab7ac;
+  color: #405047;
+  text-align: center;
+}
+
+.dashboard-page .dash-thumb-fallback.hidden {
+  display: none;
+}
+
+.dashboard-page .modal-overlay {
+  transition: opacity 200ms ease;
+}
+
+.dashboard-page .modal-content {
+  transition: transform 200ms ease;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dashboard-page *,
+  .dashboard-page *::before,
+  .dashboard-page *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}

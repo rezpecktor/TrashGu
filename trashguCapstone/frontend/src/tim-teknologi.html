@@ -18,81 +18,212 @@
     </style>
   </head>
   <body class="font-sans text-gray-700 bg-[#F5F7FA]">
-     <header class="bg-[#EFEFEF] shadow-md sticky top-0 z-40"> <!-- z-index navbar lebih rendah dari dropdown -->
-      <div
-        class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 flex items-center justify-between"
-      >
-        <div class="flex items-center gap-2">
-          <a href="./index.html">
-            <img src="./assets/images/logo.png" alt="TrashGu Logo" class="h-9" />
-          </a>
-        </div>
-        <nav
-          class="hidden md:flex gap-5 lg:gap-7 text-sm font-medium justify-center flex-1"
+    <header class="trashgu-site-header">
+      <div class="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-2.5 sm:px-6 lg:px-8">
+        <a
+          href="./index.html"
+          class="inline-flex min-h-11 min-w-11 shrink-0 items-center rounded-md py-1"
+          aria-label="Beranda TrashGu"
         >
-          <a href="./index.html" id="nav-beranda" class="text-gray-600 hover:text-[#3F7D58]">Beranda</a>
-          <a href="./index.html#tentang" class="text-gray-600 hover:text-[#3F7D58]">Tentang</a>
-          <a href="./index.html#fitur" class="text-gray-600 hover:text-[#3F7D58]">Fitur</a>
-          <a href="./klasifikasi.html" id="nav-klasifikasi" class="text-gray-600 hover:text-[#3F7D58]">Klasifikasi</a>
-          <a href="./index.html#artikel" class="text-gray-600 hover:text-[#3F7D58]">Artikel</a>
-          <a href="./tim-teknologi.html" id="nav-tim-teknologi" class="text-gray-600 hover:text-[#3F7D58]">Tim & Teknologi</a>
+          <img src="./assets/images/logo.png" alt="TrashGu" width="160" height="53" class="h-9 w-auto" />
+        </a>
+
+        <nav
+          class="hidden flex-1 items-center justify-center gap-5 text-sm lg:flex lg:gap-7"
+          aria-label="Navigasi utama"
+        >
+          <a href="./index.html" id="nav-beranda" data-nav-key="beranda" class="trashgu-nav-link">Beranda</a>
+          <a href="./index.html#tentang" data-nav-key="tentang" class="trashgu-nav-link">Tentang</a>
+          <a href="./index.html#fitur" data-nav-key="fitur" class="trashgu-nav-link">Fitur</a>
+          <a href="./klasifikasi.html" id="nav-klasifikasi" data-nav-key="klasifikasi" class="trashgu-nav-link">Klasifikasi</a>
+          <a href="./index.html#artikel" data-nav-key="artikel" class="trashgu-nav-link">Artikel</a>
+          <a href="./tim-teknologi.html" id="nav-tim-teknologi" data-nav-key="tim-teknologi" class="trashgu-nav-link">Tim &amp; Teknologi</a>
         </nav>
-        
-        <!-- Area Autentikasi -->
-        <div class="flex items-center">
-            <!-- Tombol untuk Pengguna Tamu (Belum Login) -->
-            <div id="nav-auth-guest" class="flex items-center gap-3 text-sm">
-              <a href="./registrasi.html" id="nav-daftar-button" class="text-gray-600 hover:text-[#3F7D58] font-medium text-xs sm:text-sm">Daftar</a>
-              <a href="./login.html" id="nav-masuk-button" class="bg-[#3F7D58] text-white px-4 sm:px-5 py-2 sm:py-2.5 rounded-md font-medium hover:bg-[#326748] transition-colors text-xs sm:text-sm">Masuk</a>
-            </div>
 
-            <!-- Dropdown Profil untuk Pengguna yang Sudah Login (Awalnya Hidden) -->
-            <div id="nav-auth-user" class="hidden relative">
-                <button id="user-profile-button" type="button" class="flex items-center text-sm rounded-full focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-offset-gray-100 focus:ring-[#3F7D58]">
-                    <span class="sr-only">Buka menu pengguna</span>
-                    <img class="h-8 w-8 rounded-full object-cover" src="https://placehold.co/40x40/A0AEC0/FFFFFF?text=U" alt="User Avatar" id="navbar-user-avatar">
-                    <span id="navbar-user-name-short" class="hidden sm:inline-block ml-2 text-gray-700 font-medium">User</span>
-                    <svg class="hidden sm:inline-block ml-1 h-4 w-4 text-gray-600" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor">
-                        <path fill-rule="evenodd" d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z" clip-rule="evenodd" />
-                    </svg>
-                </button>
-                <!-- Menu Dropdown -->
-                <div id="user-profile-dropdown" class="profile-dropdown hidden origin-top-right w-48 rounded-md shadow-lg bg-white ring-1 ring-black ring-opacity-5 focus:outline-none py-1">
-                    <a href="./dashboard.html" class="block px-4 py-2 text-sm text-gray-700 hover:bg-slate-100 hover:text-[#3F7D58]">Dashboard</a>
-                    <a href="#" id="nav-profile-link" class="block px-4 py-2 text-sm text-gray-700 hover:bg-slate-100 hover:text-[#3F7D58]">Profil Akun</a>
-                    <button id="navbar-logout-button" class="block w-full text-left px-4 py-2 text-sm text-red-600 hover:bg-red-50 hover:text-red-700">Logout</button>
-                </div>
-            </div>
-        </div>
+        <div class="flex items-center gap-2">
+          <div id="nav-auth-guest" class="flex items-center gap-2 text-sm">
+            <a
+              href="./registrasi.html"
+              id="nav-daftar-button"
+              class="hidden min-h-11 items-center rounded-md px-3 font-semibold text-[#244C3D] underline decoration-1 underline-offset-4 hover:text-[#163329] sm:inline-flex"
+            >
+              Daftar
+            </a>
+            <a
+              href="./login.html"
+              id="nav-masuk-button"
+              class="trashgu-cta-button inline-flex min-h-11 items-center rounded-lg bg-[#244C3D] px-4 font-semibold text-white hover:bg-[#163329]"
+            >
+              Masuk
+            </a>
+          </div>
 
-        <div class="md:hidden ml-3"> <!-- ml-3 ditambahkan untuk jarak dari user/auth buttons -->
+          <div id="nav-auth-user" class="trashgu-profile-control hidden">
+            <button
+              id="user-profile-button"
+              type="button"
+              class="trashgu-profile-trigger"
+              aria-expanded="false"
+              aria-controls="user-profile-dropdown"
+            >
+              <span class="sr-only">Buka menu pengguna</span>
+              <img
+                class="hidden h-8 w-8 rounded-full object-cover"
+                alt="Avatar pengguna"
+                width="32"
+                height="32"
+                id="navbar-user-avatar"
+              />
+              <span
+                id="navbar-user-avatar-fallback"
+                class="trashgu-avatar-fallback h-8 w-8 text-xs"
+                aria-hidden="true"
+              >
+                U
+              </span>
+              <span id="navbar-user-name-short" class="hidden font-semibold text-[#202A25] sm:inline-block">User</span>
+              <svg
+                class="hidden h-4 w-4 text-[#405047] sm:inline-block"
+                xmlns="http://www.w3.org/2000/svg"
+                viewBox="0 0 20 20"
+                fill="currentColor"
+                aria-hidden="true"
+              >
+                <path
+                  fill-rule="evenodd"
+                  d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z"
+                  clip-rule="evenodd"
+                />
+              </svg>
+            </button>
+            <div
+              id="user-profile-dropdown"
+              class="trashgu-profile-dropdown hidden"
+            >
+              <a
+                href="./dashboard.html"
+                class="flex min-h-11 items-center rounded-lg px-3.5 py-2.5 text-sm font-medium text-[#202A25] hover:bg-[#DDE8DB]"
+              >
+                Dashboard
+              </a>
+              <a
+                href="./dashboard.html#pengaturan"
+                id="nav-profile-link"
+                class="flex min-h-11 items-center rounded-lg px-3.5 py-2.5 text-sm font-medium text-[#202A25] hover:bg-[#DDE8DB]"
+              >
+                Profil akun
+              </a>
+              <button
+                id="navbar-logout-button"
+                type="button"
+                class="flex min-h-11 w-full items-center rounded-lg px-3.5 py-2.5 text-left text-sm font-semibold text-[#8B2923] hover:bg-[#FFF3F1]"
+              >
+                Keluar
+              </button>
+            </div>
+          </div>
+
           <button
             id="mobile-menu-button"
-            class="text-gray-600 hover:text-[#3F7D58] focus:outline-none"
+            type="button"
+            class="inline-flex min-h-11 items-center gap-1.5 rounded-lg border border-[#244C3D]/30 bg-white px-3 text-sm font-semibold text-[#244C3D] hover:bg-[#DDE8DB] lg:hidden"
+            aria-label="Buka navigasi"
+            aria-expanded="false"
+            aria-controls="mobile-menu"
           >
-            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"></path>
+            <svg class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h12"></path>
             </svg>
+            <span>Menu</span>
           </button>
         </div>
       </div>
-      <!-- Menu Mobile (strukturnya tetap sama, JavaScript akan menangani visibilitas tombol auth) -->
-      <div id="mobile-menu" class="md:hidden hidden bg-white shadow-lg">
-        <a href="./index.html" class="block px-4 py-2 text-sm text-gray-600 hover:text-[#3F7D58] hover:bg-gray-50 mobile-nav-beranda">Beranda</a>
-        <a href="./index.html#tentang" class="block px-4 py-2 text-sm text-gray-600 hover:text-[#3F7D58] hover:bg-gray-50">Tentang</a>
-        <a href="./index.html#fitur" class="block px-4 py-2 text-sm text-gray-600 hover:text-[#3F7D58] hover:bg-gray-50">Fitur</a>
-        <a href="./klasifikasi.html" class="block px-4 py-2 text-sm text-gray-600 hover:text-[#3F7D58] hover:bg-gray-50 mobile-nav-klasifikasi">Klasifikasi</a>
-        <a href="./index.html#artikel" class="block px-4 py-2 text-sm text-gray-600 hover:text-[#3F7D58] hover:bg-gray-50">Artikel</a>
-        <a href="./tim-teknologi.html" class="block px-4 py-2 text-sm text-gray-600 hover:text-[#3F7D58] hover:bg-gray-50 mobile-nav-tim-teknologi">Tim & Teknologi</a>
-        <div id="mobile-nav-auth-guest" class="px-2 pt-2 pb-3 space-y-1">
-            <a href="./registrasi.html" class="block text-center w-full bg-slate-100 text-gray-700 px-4 py-2 rounded-md text-sm font-medium hover:bg-slate-200">Daftar</a>
-            <a href="./login.html" class="block text-center w-full bg-[#3F7D58] text-white px-4 py-2 rounded-md text-sm font-medium hover:bg-[#326748]">Masuk</a>
+
+      <div id="mobile-menu" class="hidden border-t border-[#244C3D]/20 bg-[#F6F5EF] px-4 py-4 shadow-md lg:hidden">
+        <nav class="grid gap-1" aria-label="Navigasi mobile">
+          <a
+            href="./index.html"
+            data-nav-key="beranda"
+            class="trashgu-mobile-nav-link mobile-nav-beranda flex min-h-11 items-center rounded-lg px-3 py-2.5 font-semibold text-[#202A25] hover:bg-[#DDE8DB]"
+          >
+            Beranda
+          </a>
+          <a
+            href="./index.html#tentang"
+            data-nav-key="tentang"
+            class="trashgu-mobile-nav-link flex min-h-11 items-center rounded-lg px-3 py-2.5 font-semibold text-[#202A25] hover:bg-[#DDE8DB]"
+          >
+            Tentang
+          </a>
+          <a
+            href="./index.html#fitur"
+            data-nav-key="fitur"
+            class="trashgu-mobile-nav-link flex min-h-11 items-center rounded-lg px-3 py-2.5 font-semibold text-[#202A25] hover:bg-[#DDE8DB]"
+          >
+            Fitur
+          </a>
+          <a
+            href="./klasifikasi.html"
+            data-nav-key="klasifikasi"
+            class="trashgu-mobile-nav-link mobile-nav-klasifikasi flex min-h-11 items-center rounded-lg px-3 py-2.5 font-semibold text-[#202A25] hover:bg-[#DDE8DB]"
+          >
+            Klasifikasi
+          </a>
+          <a
+            href="./index.html#artikel"
+            data-nav-key="artikel"
+            class="trashgu-mobile-nav-link flex min-h-11 items-center rounded-lg px-3 py-2.5 font-semibold text-[#202A25] hover:bg-[#DDE8DB]"
+          >
+            Artikel
+          </a>
+          <a
+            href="./tim-teknologi.html"
+            data-nav-key="tim-teknologi"
+            class="trashgu-mobile-nav-link mobile-nav-tim-teknologi flex min-h-11 items-center rounded-lg px-3 py-2.5 font-semibold text-[#202A25] hover:bg-[#DDE8DB]"
+          >
+            Tim &amp; Teknologi
+          </a>
+        </nav>
+
+        <div id="mobile-nav-auth-guest" class="mt-4 grid grid-cols-2 gap-2 border-t border-[#D7DED5] pt-4">
+          <a
+            href="./registrasi.html"
+            class="flex min-h-11 items-center justify-center rounded-lg border border-[#244C3D] font-semibold text-[#244C3D] hover:bg-[#DDE8DB]"
+          >
+            Daftar
+          </a>
+          <a
+            href="./login.html"
+            class="flex min-h-11 items-center justify-center rounded-lg bg-[#244C3D] font-semibold text-white hover:bg-[#163329]"
+          >
+            Masuk
+          </a>
         </div>
-        <div id="mobile-nav-auth-user" class="hidden px-2 pt-2 pb-3 space-y-1">
-            <span class="block px-2 py-2 text-sm text-gray-700">Hello, <strong id="mobile-navbar-user-name">User</strong>!</span>
-            <a href="./dashboard.html" class="block text-center w-full bg-slate-100 text-gray-700 px-4 py-2 rounded-md text-sm font-medium hover:bg-slate-200">Dashboard</a>
-            <a href="#" id="mobile-nav-profile-link" class="block text-center w-full bg-slate-100 text-gray-700 px-4 py-2 rounded-md text-sm font-medium hover:bg-slate-200">Profil Akun</a>
-            <button id="mobile-navbar-logout-button" class="block text-center w-full bg-red-500 text-white px-4 py-2 rounded-md text-sm font-medium hover:bg-red-600">Logout</button>
+
+        <div id="mobile-nav-auth-user" class="mt-4 hidden grid gap-2 border-t border-[#D7DED5] pt-4">
+          <span class="px-2 py-1 text-sm text-[#405047]">
+            Halo, <strong id="mobile-navbar-user-name" class="text-[#202A25]">User</strong>
+          </span>
+          <a
+            href="./dashboard.html"
+            class="flex min-h-11 items-center justify-center rounded-lg border border-[#244C3D]/40 font-semibold text-[#244C3D] hover:bg-[#DDE8DB]"
+          >
+            Dashboard
+          </a>
+          <a
+            href="./dashboard.html#pengaturan"
+            id="mobile-nav-profile-link"
+            class="flex min-h-11 items-center justify-center rounded-lg border border-[#244C3D]/40 font-semibold text-[#244C3D] hover:bg-[#DDE8DB]"
+          >
+            Profil akun
+          </a>
+          <button
+            id="mobile-navbar-logout-button"
+            type="button"
+            class="min-h-11 rounded-lg border border-[#8B2923]/50 font-semibold text-[#8B2923] hover:bg-[#FFF3F1]"
+          >
+            Keluar
+          </button>
         </div>
       </div>
     </header>

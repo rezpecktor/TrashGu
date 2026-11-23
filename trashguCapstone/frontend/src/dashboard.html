@@ -1,247 +1,558 @@
 <!DOCTYPE html>
 <html lang="id">
-<head>
+  <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>TrashGu - Dashboard</title>
-    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" rel="stylesheet" />
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
-     <!-- Google Fonts: Poppins -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <style>
-        body {
-            font-family: 'Poppins', sans-serif;
-        }
-        .sidebar-item.active {
-            background-color: rgba(255, 255, 255, 0.14);
-            color: #ffffff;
-        }
-        .sidebar-item.active i {
-            color: white;
-        }
-        #dashboard-sidebar, .modal-overlay, .modal-content {
-            transition: all 0.3s ease-in-out;
-        }
-        /* Custom scrollbar */
-        ::-webkit-scrollbar { width: 8px; }
-        ::-webkit-scrollbar-track { background: #f1f1f1; }
-        ::-webkit-scrollbar-thumb { background: #888; border-radius: 4px; }
-        ::-webkit-scrollbar-thumb:hover { background: #555; }
-    </style>
-</head>
-<body class="trashgu-ui bg-[#F6F5EF] text-[#202A25]">
+  </head>
+  <body class="trashgu-ui dashboard-page font-sans bg-[#F6F5EF] text-[#202A25] antialiased">
     <div class="relative min-h-screen md:flex">
-         <!-- Overlay untuk mobile -->
-        <button id="sidebar-overlay" type="button" class="fixed inset-0 z-20 hidden bg-[#102B21]/70 md:hidden" aria-label="Tutup navigasi"></button>
-         <!-- Sidebar Navigation -->
-        <aside id="dashboard-sidebar" class="fixed inset-y-0 left-0 z-30 flex w-72 -translate-x-full transform flex-col border-r border-[#315C4B] bg-[#244C3D] text-white md:relative md:translate-x-0" aria-label="Navigasi dashboard">
-            <div class="flex items-center gap-4 border-b border-white/15 p-6">
-                <a href="./index.html" class="inline-flex min-h-11 items-center rounded-md bg-white px-3 py-2"><img src="./assets/images/logo.png" alt="TrashGu" class="h-9" /></a>
+      <!-- Overlay mobile drawer -->
+      <button
+        id="sidebar-overlay"
+        type="button"
+        class="fixed inset-0 z-20 hidden bg-[#163329]/70 md:hidden"
+        aria-label="Tutup navigasi"
+      ></button>
+
+      <!-- Compact Sidebar Navigation (w-60) -->
+      <aside
+        id="dashboard-sidebar"
+        class="fixed inset-y-0 left-0 z-30 flex w-60 -translate-x-full flex-col border-r border-[#244C3D] md:relative md:translate-x-0"
+        aria-label="Navigasi dashboard"
+      >
+        <div class="flex items-center justify-between border-b border-white/15 px-4 py-3.5">
+          <a
+            href="./index.html"
+            class="inline-flex min-h-11 items-center rounded bg-white px-2.5 py-1.5"
+            aria-label="Kembali ke beranda TrashGu"
+          >
+            <img src="./assets/images/logo.png" alt="TrashGu" width="160" height="53" class="h-7 w-auto" />
+          </a>
+          <button
+            id="sidebar-close-button"
+            type="button"
+            class="inline-flex h-11 w-11 items-center justify-center rounded-md text-white/85 hover:bg-white/10 md:hidden"
+            aria-label="Tutup menu samping"
+          >
+            <i class="fas fa-times" aria-hidden="true"></i>
+          </button>
+        </div>
+
+        <nav class="flex-1 space-y-1 px-3 py-4" aria-label="Menu utama dashboard">
+          <a
+            href="./index.html"
+            class="sidebar-item flex min-h-11 items-center rounded-md px-3 py-2.5 text-sm font-medium text-white/85 hover:bg-white/10 hover:text-white"
+          >
+            <i class="fas fa-leaf fa-fw mr-3 w-4 text-center" aria-hidden="true"></i>
+            <span>Beranda</span>
+          </a>
+
+          <div class="my-2 border-t border-white/10" role="separator"></div>
+
+          <a
+            href="./klasifikasi.html"
+            class="sidebar-item sidebar-cta mb-2 flex min-h-11 items-center rounded-md bg-[#DDE8DB] px-3 py-2.5 text-sm font-bold text-[#163329] hover:bg-white"
+          >
+            <i class="fas fa-plus-circle fa-fw mr-3 w-4 text-center" aria-hidden="true"></i>
+            <span>Klasifikasi Baru</span>
+          </a>
+
+          <button
+            type="button"
+            class="sidebar-item flex min-h-11 w-full items-center rounded-md px-3 py-2.5 text-left text-sm font-medium text-white/85 hover:bg-white/10 hover:text-white"
+            data-page="page-dashboard"
+          >
+            <i class="fas fa-home fa-fw mr-3 w-4 text-center" aria-hidden="true"></i>
+            <span>Dashboard</span>
+          </button>
+
+          <button
+            type="button"
+            class="sidebar-item flex min-h-11 w-full items-center rounded-md px-3 py-2.5 text-left text-sm font-medium text-white/85 hover:bg-white/10 hover:text-white"
+            data-page="page-riwayat"
+          >
+            <i class="fas fa-history fa-fw mr-3 w-4 text-center" aria-hidden="true"></i>
+            <span>Riwayat</span>
+          </button>
+
+          <button
+            type="button"
+            class="sidebar-item flex min-h-11 w-full items-center rounded-md px-3 py-2.5 text-left text-sm font-medium text-white/85 hover:bg-white/10 hover:text-white"
+            data-page="page-statistik"
+          >
+            <i class="fas fa-chart-pie fa-fw mr-3 w-4 text-center" aria-hidden="true"></i>
+            <span>Statistik</span>
+          </button>
+
+          <button
+            type="button"
+            class="sidebar-item flex min-h-11 w-full items-center rounded-md px-3 py-2.5 text-left text-sm font-medium text-white/85 hover:bg-white/10 hover:text-white"
+            data-page="page-pengaturan"
+          >
+            <i class="fas fa-cog fa-fw mr-3 w-4 text-center" aria-hidden="true"></i>
+            <span>Pengaturan</span>
+          </button>
+        </nav>
+
+        <div class="border-t border-white/15 p-3">
+          <button
+            type="button"
+            id="logout-button"
+            class="flex min-h-11 w-full items-center rounded-md px-3 py-2.5 text-left text-sm font-semibold text-white/85 hover:bg-white/10 hover:text-white"
+          >
+            <i class="fas fa-sign-out-alt fa-fw mr-3 w-4 text-center" aria-hidden="true"></i>
+            <span>Keluar</span>
+          </button>
+        </div>
+      </aside>
+
+      <!-- Main Workspace Column -->
+      <div class="flex min-w-0 flex-1 flex-col md:max-h-screen md:overflow-hidden">
+        <header class="sticky top-0 z-10 flex items-center justify-between gap-3 border-b border-[#D7DED5] bg-[#F6F5EF] px-4 py-2.5 sm:px-6">
+          <div class="flex min-w-0 items-center gap-3">
+            <button
+              id="sidebar-toggle-button"
+              type="button"
+              class="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-md border border-[#D7DED5] bg-white text-[#244C3D] hover:bg-[#DDE8DB] md:hidden"
+              aria-label="Buka navigasi"
+              aria-controls="dashboard-sidebar"
+              aria-expanded="false"
+            >
+              <i class="fas fa-bars" aria-hidden="true"></i>
+            </button>
+            <span id="header-section-label" class="truncate text-sm font-semibold text-[#405047]">
+              Dashboard
+            </span>
+          </div>
+
+          <div class="trashgu-profile-control shrink-0">
+            <button
+              id="user-menu-button"
+              type="button"
+              class="trashgu-profile-trigger"
+              aria-label="Buka menu pengguna"
+              aria-expanded="false"
+              aria-controls="user-menu-dropdown"
+            >
+              <img
+                class="hidden h-8 w-8 rounded-full object-cover"
+                alt="Avatar pengguna"
+                width="32"
+                height="32"
+                id="navbar-user-avatar"
+              />
+              <span
+                id="navbar-user-avatar-fallback"
+                class="trashgu-avatar-fallback h-8 w-8 text-xs"
+                aria-hidden="true"
+              >
+                U
+              </span>
+              <span
+                id="user-name-placeholder"
+                class="hidden max-w-[140px] truncate font-semibold text-[#202A25] sm:inline-block"
+              >
+                User
+              </span>
+              <svg
+                class="hidden h-4 w-4 shrink-0 text-[#405047] sm:inline-block"
+                xmlns="http://www.w3.org/2000/svg"
+                viewBox="0 0 20 20"
+                fill="currentColor"
+                aria-hidden="true"
+              >
+                <path
+                  fill-rule="evenodd"
+                  d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z"
+                  clip-rule="evenodd"
+                />
+              </svg>
+            </button>
+            <div id="user-menu-dropdown" class="trashgu-profile-dropdown hidden">
+              <a
+                href="./index.html"
+                class="flex min-h-11 items-center rounded-md px-3.5 py-2.5 text-sm font-medium text-[#202A25] hover:bg-[#DDE8DB]"
+              >
+                Beranda
+              </a>
+              <button
+                type="button"
+                data-page="page-pengaturan"
+                class="flex min-h-11 w-full items-center rounded-md px-3.5 py-2.5 text-left text-sm font-medium text-[#202A25] hover:bg-[#DDE8DB]"
+              >
+                Profil akun
+              </button>
+              <button
+                type="button"
+                id="logout-button-dropdown"
+                class="flex min-h-11 w-full items-center rounded-md px-3.5 py-2.5 text-left text-sm font-semibold text-[#8B2923] hover:bg-[#FFF3F1]"
+              >
+                Keluar
+              </button>
             </div>
-            <nav class="flex-grow p-4 space-y-2">
-                <button type="button" class="sidebar-item flex min-h-12 w-full items-center rounded-lg px-4 py-3 text-left font-semibold text-white/90 hover:bg-white/10" data-page="page-dashboard">
-                    <i class="fas fa-home fa-fw mr-3 w-5"></i><span>Dashboard</span>
-                </button>
-                <a href="./klasifikasi.html" class="sidebar-item flex min-h-12 items-center rounded-lg bg-[#DDE8DB] px-4 py-3 font-bold text-[#244C3D] hover:bg-white">
-                    <i class="fas fa-plus-circle fa-fw mr-3 w-5"></i><span>Klasifikasi Baru</span>
+          </div>
+        </header>
+
+        <main
+          class="flex-1 overflow-y-auto bg-[#F6F5EF] px-4 py-6 sm:px-6 sm:py-8 lg:px-8"
+          id="dashboard-main"
+          tabindex="-1"
+        >
+          <div class="mx-auto max-w-6xl">
+            <!-- Shared Error Banner -->
+            <div
+              id="dashboard-load-error"
+              class="mb-6 hidden rounded-lg border border-[#D7A9A3] bg-[#FFF3F1] p-4 text-sm text-[#8B2923]"
+              role="alert"
+            >
+              <p class="font-semibold">Data dashboard belum dapat dimuat.</p>
+              <p class="mt-1">Periksa koneksi backend lalu coba lagi.</p>
+              <button
+                type="button"
+                id="retry-dashboard-load"
+                class="mt-3 inline-flex min-h-11 items-center rounded-md border border-[#8B2923] bg-white px-4 py-2 font-semibold text-[#8B2923] hover:bg-[#FFF3F1]"
+              >
+                Coba lagi
+              </button>
+            </div>
+
+            <!-- 1. OVERVIEW: Dashboard -->
+            <section id="page-dashboard" class="page-content" aria-labelledby="dashboard-greeting">
+              <div class="flex flex-col gap-4 border-b border-[#D7DED5] pb-6 sm:flex-row sm:items-end sm:justify-between">
+                <div class="min-w-0">
+                  <p class="text-xs font-semibold uppercase tracking-wider text-[#244C3D]">Ringkasan akun</p>
+                  <h1
+                    class="mt-1 break-words text-2xl font-bold tracking-tight text-[#202A25] sm:text-3xl"
+                    id="dashboard-greeting"
+                  >
+                    Halo, User!
+                  </h1>
+                  <p class="mt-1.5 max-w-xl text-sm leading-relaxed text-[#405047]">
+                    Mulai klasifikasi baru atau tinjau catatan pemilahan Anda.
+                  </p>
+                </div>
+                <a
+                  href="./klasifikasi.html"
+                  class="inline-flex min-h-11 shrink-0 items-center justify-center rounded-md bg-[#244C3D] px-5 py-2.5 text-sm font-semibold text-white hover:bg-[#163329]"
+                >
+                  <i class="fas fa-plus-circle mr-2.5" aria-hidden="true"></i>
+                  Klasifikasi baru
                 </a>
-                <button type="button" class="sidebar-item flex min-h-12 w-full items-center rounded-lg px-4 py-3 text-left font-semibold text-white/90 hover:bg-white/10" data-page="page-riwayat">
-                    <i class="fas fa-history fa-fw mr-3 w-5"></i><span>Riwayat</span>
-                </button>
-                <button type="button" class="sidebar-item flex min-h-12 w-full items-center rounded-lg px-4 py-3 text-left font-semibold text-white/90 hover:bg-white/10" data-page="page-statistik">
-                    <i class="fas fa-chart-pie fa-fw mr-3 w-5"></i><span>Statistik</span>
-                </button>
-                <button type="button" class="sidebar-item flex min-h-12 w-full items-center rounded-lg px-4 py-3 text-left font-semibold text-white/90 hover:bg-white/10" data-page="page-pengaturan">
-                    <i class="fas fa-cog fa-fw mr-3 w-5"></i><span>Pengaturan</span>
-                </button>
-            </nav>
-            <div class="p-4">
-                <button type="button" id="logout-button" class="flex min-h-12 w-full items-center rounded-lg px-4 py-3 font-semibold text-white/80 hover:bg-white/10 hover:text-white">
-                    <i class="fas fa-sign-out-alt fa-fw mr-3 w-5"></i><span>Logout</span>
-                </button>
-            </div>
-        </aside>
-        
-         <!-- Main Content Wrapper -->
-        <div class="flex-1 flex flex-col max-h-screen overflow-hidden">
-             <header class="sticky top-0 z-10 flex items-center justify-between border-b border-[#D7DED5] bg-[#F6F5EF]/95 p-4 backdrop-blur-sm">
-                <button id="sidebar-toggle-button" type="button" class="inline-flex h-11 w-11 items-center justify-center rounded-lg text-[#244C3D] hover:bg-[#DDE8DB] md:hidden" aria-label="Buka navigasi" aria-controls="dashboard-sidebar" aria-expanded="false"><i class="fas fa-bars fa-lg" aria-hidden="true"></i></button>
-                <div class="flex items-center gap-4 ml-auto">
-                    <span class="text-sm text-gray-700 hidden sm:block">Halo, <strong id="user-name-placeholder">User</strong>!</span>
-                    <div class="relative">
-                        <button id="user-menu-button" type="button" class="inline-flex h-11 w-11 items-center justify-center rounded-full" aria-label="Buka menu pengguna" aria-expanded="false" aria-controls="user-menu-dropdown"><img class="h-9 w-9 rounded-full object-cover" src="https://placehold.co/40x40" alt="Avatar pengguna" id="navbar-user-avatar"></button>
-                        <div id="user-menu-dropdown" class="trashgu-panel absolute right-0 z-20 mt-2 hidden w-48 rounded-lg p-1 shadow-lg">
-                            <button type="button" data-page="page-pengaturan" class="block min-h-11 w-full rounded-md px-4 py-2 text-left text-sm text-[#202A25] hover:bg-[#DDE8DB]">Profil</button>
-                            <button type="button" id="logout-button-dropdown" class="block min-h-11 w-full rounded-md px-4 py-2 text-left text-sm font-semibold text-[#8B2923] hover:bg-[#FFF3F1]">Keluar</button>
-                        </div>
-                    </div>
+              </div>
+
+              <!-- Unified Summary Ledger Strip -->
+              <div class="mt-6 grid grid-cols-1 divide-y divide-[#D7DED5] overflow-hidden rounded-lg border border-[#D7DED5] bg-white sm:grid-cols-2 sm:divide-y-0 lg:grid-cols-4 lg:divide-x">
+                <div class="bg-[#DDE8DB]/55 p-5 sm:border-b sm:border-r sm:border-[#D7DED5] lg:border-b-0 lg:border-r-0">
+                  <p class="text-xs font-semibold uppercase tracking-wide text-[#244C3D]">Total klasifikasi</p>
+                  <p id="stats-total" class="mt-2 text-3xl font-bold tabular-nums text-[#202A25]">0</p>
+                  <p class="mt-1 text-xs text-[#405047]">Semua kategori tercatat</p>
                 </div>
-            </header>
-            
-            <main class="flex-1 overflow-y-auto bg-[#F6F5EF] p-4 sm:p-6 lg:p-8" id="dashboard-main" tabindex="-1">
-                 <!-- Halaman Dashboard -->
-                <div id="page-dashboard" class="page-content">
-                    <div class="mb-8 flex flex-col gap-5 border-b border-[#D7DED5] pb-8 sm:flex-row sm:items-end sm:justify-between">
-                      <div>
-                        <p class="mb-2 text-sm font-semibold text-[#244C3D]">Ruang kerja Anda</p>
-                        <h1 class="text-3xl font-bold text-[#202A25] sm:text-4xl" id="dashboard-greeting">Halo, User!</h1>
-                        <p class="mt-3 max-w-xl text-[#526159]">Mulai klasifikasi baru atau tinjau kembali hasil pemilahan sebelumnya.</p>
-                      </div>
-                      <a href="./klasifikasi.html" class="inline-flex min-h-12 items-center justify-center rounded-lg bg-[#244C3D] px-6 py-3 font-bold text-white hover:bg-[#18392D]"><i class="fas fa-plus-circle mr-3" aria-hidden="true"></i>Klasifikasi baru</a>
-                    </div>
-                    <div id="dashboard-load-error" class="mb-6 hidden rounded-lg border border-[#D7A9A3] bg-[#FFF3F1] p-4 text-sm text-[#8B2923]" role="alert">
-                      <p class="font-semibold">Data dashboard belum dapat dimuat.</p>
-                      <p class="mt-1">Periksa koneksi backend lalu coba lagi.</p>
-                      <button type="button" id="retry-dashboard-load" class="mt-3 min-h-11 rounded-lg border border-[#8B2923] px-4 py-2 font-semibold hover:bg-white">Coba lagi</button>
-                    </div>
-                    <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
-                        <div class="lg:col-span-2 space-y-8">
-                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                                <div class="trashgu-muted-panel flex items-center rounded-xl p-5 sm:col-span-2">
-                                    <div class="rounded-lg bg-[#244C3D] p-3 text-white"><i class="fas fa-box-open fa-lg" aria-hidden="true"></i></div>
-                                    <div class="ml-4">
-                                        <h2 class="text-sm font-semibold text-[#405047]">Total klasifikasi</h2>
-                                        <p id="stats-total" class="text-3xl font-bold text-[#202A25]">0</p>
-                                    </div>
-                                </div>
-                                <div class="trashgu-panel flex items-center rounded-xl p-5">
-                                    <div class="bg-green-100 text-green-500 p-3 rounded-lg"><i class="fas fa-leaf fa-lg"></i></div>
-                                    <div class="ml-4">
-                                        <h3 class="text-gray-500 text-sm">Sampah Organik</h3>
-                                        <p id="stats-organik" class="text-2xl font-bold">0</p>
-                                    </div>
-                                </div>
-                                <div class="trashgu-panel flex items-center rounded-xl p-5">
-                                    <div class="bg-yellow-100 text-yellow-500 p-3 rounded-lg"><i class="fas fa-recycle fa-lg"></i></div>
-                                    <div class="ml-4">
-                                        <h3 class="text-gray-500 text-sm">Sampah Anorganik</h3>
-                                        <p id="stats-anorganik" class="text-2xl font-bold">0</p>
-                                    </div>
-                                </div>
-                                <div class="trashgu-panel flex items-center rounded-xl p-5 sm:col-span-2">
-                                    <div class="bg-red-100 text-red-500 p-3 rounded-lg"><i class="fas fa-trash-alt fa-lg"></i></div>
-                                    <div class="ml-4">
-                                        <h3 class="text-gray-500 text-sm">Sampah Residu</h3>
-                                        <p id="stats-residu" class="text-2xl font-bold">0</p>
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="trashgu-panel rounded-xl p-6">
-                                <h3 class="text-xl font-semibold mb-4 text-gray-800">Distribusi Kategori Sampah</h3>
-                                <div class="h-80 md:h-96"><canvas id="pie-chart-dashboard" role="img" aria-label="Distribusi klasifikasi organik, anorganik, dan residu"></canvas></div>
-                            </div>
-                        </div>
-                        <div class="lg:col-span-1">
-                            <div class="trashgu-panel flex h-full flex-col rounded-xl p-6">
-                                <h3 class="text-xl font-semibold mb-4 text-gray-800">Aktivitas Terbaru</h3>
-                                <div id="recent-activity-list" class="space-y-2 flex-grow">
-                                    <p id="loading-history" class="text-gray-500 text-center p-4">Memuat riwayat...</p>
-                                </div>
-                                <button type="button" data-page="page-riwayat" id="view-all-activities" class="mt-6 min-h-11 w-full rounded-lg border border-[#AAB7AC] py-2 text-center text-sm font-semibold text-[#244C3D] hover:bg-[#DDE8DB]">Lihat semua aktivitas</button>
-                            </div>
-                        </div>
-                    </div>
+                <div class="p-5 sm:border-b sm:border-[#D7DED5] lg:border-b-0">
+                  <div class="flex items-center gap-2">
+                    <span class="h-2.5 w-2.5 rounded-full bg-[#C25E1A]" aria-hidden="true"></span>
+                    <p class="text-xs font-semibold uppercase tracking-wide text-[#405047]">Organik</p>
+                  </div>
+                  <p id="stats-organik" class="mt-2 text-2xl font-bold tabular-nums text-[#202A25]">0</p>
+                  <p class="mt-1 text-xs text-[#526159]">Sisa hayati / kompos</p>
                 </div>
-                 <!-- Halaman Riwayat -->
-                <div id="page-riwayat" class="page-content hidden">
-                    <h2 class="text-2xl font-bold text-gray-800 mb-6">Semua Riwayat Klasifikasi</h2>
-                    <div class="trashgu-panel rounded-xl">
-                        <div id="loading-all-history" class="text-gray-500 py-8 text-center">Memuat riwayat...</div>
-                        <div id="all-history-items-container" class="divide-y divide-gray-100"></div>
-                    </div>
+                <div class="p-5 sm:border-r sm:border-[#D7DED5] lg:border-r-0">
+                  <div class="flex items-center gap-2">
+                    <span class="h-2.5 w-2.5 rounded-full bg-[#244C3D]" aria-hidden="true"></span>
+                    <p class="text-xs font-semibold uppercase tracking-wide text-[#405047]">Anorganik</p>
+                  </div>
+                  <p id="stats-anorganik" class="mt-2 text-2xl font-bold tabular-nums text-[#202A25]">0</p>
+                  <p class="mt-1 text-xs text-[#526159]">Dapat didaur ulang</p>
                 </div>
-                 <!-- Halaman Statistik -->
-                <div id="page-statistik" class="page-content hidden">
-                    <h2 class="text-2xl font-bold text-gray-800 mb-6">Statistik Klasifikasi</h2>
-                    <h3 class="text-xl font-semibold text-gray-700 mb-4">Ringkasan Total</h3>
-                     <div id="statistics-summary-clone" class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-6 mb-8"></div>
-                    <div class="trashgu-panel rounded-xl p-6">
-                        <h3 class="text-xl font-semibold mb-4">Distribusi Kategori Sampah</h3>
-                        <div class="h-96 w-full"><canvas id="pie-chart-statistik" role="img" aria-label="Distribusi klasifikasi organik, anorganik, dan residu"></canvas></div>
-                    </div>
+                <div class="p-5">
+                  <div class="flex items-center gap-2">
+                    <span class="h-2.5 w-2.5 rounded-full bg-[#526159]" aria-hidden="true"></span>
+                    <p class="text-xs font-semibold uppercase tracking-wide text-[#405047]">Residu</p>
+                  </div>
+                  <p id="stats-residu" class="mt-2 text-2xl font-bold tabular-nums text-[#202A25]">0</p>
+                  <p class="mt-1 text-xs text-[#526159]">Penanganan khusus</p>
                 </div>
-                 <!-- Halaman Pengaturan -->
-                <div id="page-pengaturan" class="page-content hidden">
-                    <h2 class="text-2xl font-bold text-gray-800 mb-6">Pengaturan Akun</h2>
-                    <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
-                        <div class="lg:col-span-1">
-                            <div class="trashgu-panel rounded-xl p-6">
-                                <h3 class="text-lg font-semibold text-center border-b pb-3 mb-4">Profil Pengguna</h3>
-                                <div class="relative w-32 h-32 mx-auto mb-4">
-                                    <img id="profile-avatar" src="https://placehold.co/128x128" alt="Foto Profil" class="w-32 h-32 rounded-full object-cover border-4 border-gray-200">
-                                    <button type="button" id="avatar-upload-trigger" class="absolute inset-0 flex items-center justify-center rounded-full bg-black bg-opacity-60 text-xs font-semibold text-white opacity-0 transition-opacity hover:opacity-100 focus:opacity-100">
-                                        Ganti Foto
-                                    </button>
-                                    <input type="file" id="avatar-upload" class="sr-only" accept="image/*">
-                                </div>
-                                <div id="avatar-upload-message" class="text-sm text-center mb-4" role="status" aria-live="polite"></div>
-                                <div class="space-y-4 text-center">
-                                    <div>
-                                        <label class="text-sm font-medium text-gray-500">Nama Pengguna</label>
-                                        <p id="profile-username" class="mt-1 font-semibold text-lg">-</p>
-                                    </div>
-                                    <div>
-                                        <label class="text-sm font-medium text-gray-500">Email</label>
-                                        <p id="profile-email" class="mt-1">-</p>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="lg:col-span-2">
-                            <div class="trashgu-panel rounded-xl p-6">
-                                <h3 class="text-lg font-semibold border-b pb-3 mb-4">Ubah Kata Sandi</h3>
-                                 <!-- PERBAIKAN FORM KATA SANDI -->
-                                <form id="changePasswordForm" class="space-y-4">
-                                    <div>
-                                        <label for="old-password" class="block text-sm font-medium text-gray-700">Kata Sandi Lama</label>
-                                        <input type="password" id="old-password" required autocomplete="current-password" class="mt-2 block min-h-12 w-full rounded-lg border border-[#AAB7AC] bg-white px-3 py-2 text-base">
-                                    </div>
-                                     <div>
-                                        <label for="new-password" class="block text-sm font-medium text-gray-700">Kata Sandi Baru</label>
-                                        <input type="password" id="new-password" required autocomplete="new-password" class="mt-2 block min-h-12 w-full rounded-lg border border-[#AAB7AC] bg-white px-3 py-2 text-base">
-                                    </div>
-                                     <div>
-                                        <label for="confirm-password" class="block text-sm font-medium text-gray-700">Konfirmasi Kata Sandi</label>
-                                        <input type="password" id="confirm-password" required autocomplete="new-password" class="mt-2 block min-h-12 w-full rounded-lg border border-[#AAB7AC] bg-white px-3 py-2 text-base">
-                                    </div>
-                                    <div id="password-change-message" class="min-h-6 text-sm" role="status" aria-live="polite"></div>
-                                    <div class="text-right">
-                                        <button type="submit" id="submit-password-change" class="min-h-12 rounded-lg bg-[#244C3D] px-5 py-3 font-semibold text-white hover:bg-[#18392D]">Simpan perubahan</button>
-                                    </div>
-                                </form>
-                            </div>
-                        </div>
-                    </div>
+              </div>
+
+              <!-- 2-Column Analytical Workspace -->
+              <div class="mt-6 grid grid-cols-1 gap-6 lg:grid-cols-12">
+                <div class="rounded-lg border border-[#D7DED5] bg-white p-5 sm:p-6 lg:col-span-7">
+                  <div class="mb-4 flex items-baseline justify-between gap-2 border-b border-[#D7DED5] pb-3">
+                    <h2 class="text-base font-bold text-[#202A25]">Distribusi kategori sampah</h2>
+                    <span class="text-xs text-[#526159]">Proporsi hasil tersimpan</span>
+                  </div>
+                  <div class="h-72 sm:h-80">
+                    <canvas
+                      id="pie-chart-dashboard"
+                      role="img"
+                      aria-label="Distribusi klasifikasi organik, anorganik, dan residu"
+                    ></canvas>
+                  </div>
                 </div>
-            </main>
-        </div>
+
+                <div class="flex flex-col rounded-lg border border-[#D7DED5] bg-white p-5 sm:p-6 lg:col-span-5">
+                  <div class="mb-3 flex items-baseline justify-between gap-2 border-b border-[#D7DED5] pb-3">
+                    <h2 class="text-base font-bold text-[#202A25]">Aktivitas terbaru</h2>
+                    <span class="text-xs text-[#526159]">3 terakhir</span>
+                  </div>
+                  <div id="recent-activity-list" class="flex-1 divide-y divide-[#E7ECE5]">
+                    <p id="loading-history" class="py-8 text-center text-sm text-[#526159]">Memuat riwayat...</p>
+                  </div>
+                  <button
+                    type="button"
+                    data-page="page-riwayat"
+                    id="view-all-activities"
+                    class="mt-4 inline-flex min-h-11 w-full items-center justify-center rounded-md border border-[#244C3D] bg-[#F6F5EF] px-4 py-2 text-sm font-semibold text-[#244C3D] hover:bg-[#DDE8DB]"
+                  >
+                    Lihat semua riwayat
+                  </button>
+                </div>
+              </div>
+            </section>
+
+            <!-- 2. RIWAYAT -->
+            <section id="page-riwayat" class="page-content hidden" aria-labelledby="riwayat-heading">
+              <div class="flex flex-col gap-3 border-b border-[#D7DED5] pb-5 sm:flex-row sm:items-end sm:justify-between">
+                <div>
+                  <p class="text-xs font-semibold uppercase tracking-wider text-[#244C3D]">Arsip pemilahan</p>
+                  <h2 id="riwayat-heading" class="mt-1 text-2xl font-bold text-[#202A25]">
+                    Semua riwayat klasifikasi
+                  </h2>
+                </div>
+                <a
+                  href="./klasifikasi.html"
+                  class="inline-flex min-h-11 shrink-0 items-center justify-center rounded-md bg-[#244C3D] px-4 py-2 text-sm font-semibold text-white hover:bg-[#163329]"
+                >
+                  Klasifikasi baru
+                </a>
+              </div>
+
+              <div class="mt-6 overflow-hidden rounded-lg border border-[#D7DED5] bg-white">
+                <div id="loading-all-history" class="py-10 text-center text-sm text-[#526159]">
+                  Memuat riwayat...
+                </div>
+                <div id="all-history-items-container" class="divide-y divide-[#E7ECE5]"></div>
+              </div>
+            </section>
+
+            <!-- 3. STATISTIK -->
+            <section id="page-statistik" class="page-content hidden" aria-labelledby="statistik-heading">
+              <div class="border-b border-[#D7DED5] pb-5">
+                <p class="text-xs font-semibold uppercase tracking-wider text-[#244C3D]">Analitik pribadi</p>
+                <h2 id="statistik-heading" class="mt-1 text-2xl font-bold text-[#202A25]">
+                  Statistik klasifikasi
+                </h2>
+              </div>
+
+              <div
+                id="statistics-summary-clone"
+                class="mt-6 grid grid-cols-1 divide-y divide-[#D7DED5] overflow-hidden rounded-lg border border-[#D7DED5] bg-white sm:grid-cols-2 sm:divide-y-0 lg:grid-cols-4 lg:divide-x"
+              ></div>
+
+              <div class="mt-6 rounded-lg border border-[#D7DED5] bg-white p-5 sm:p-6">
+                <h3 class="mb-4 border-b border-[#D7DED5] pb-3 text-base font-bold text-[#202A25]">
+                  Distribusi kategori sampah
+                </h3>
+                <div class="h-80 w-full sm:h-96">
+                  <canvas
+                    id="pie-chart-statistik"
+                    role="img"
+                    aria-label="Distribusi klasifikasi organik, anorganik, dan residu"
+                  ></canvas>
+                </div>
+              </div>
+            </section>
+
+            <!-- 4. PENGATURAN -->
+            <section id="page-pengaturan" class="page-content hidden" aria-labelledby="pengaturan-heading">
+              <div class="border-b border-[#D7DED5] pb-5">
+                <p class="text-xs font-semibold uppercase tracking-wider text-[#244C3D]">Akun</p>
+                <h2 id="pengaturan-heading" class="mt-1 text-2xl font-bold text-[#202A25]">
+                  Pengaturan akun
+                </h2>
+              </div>
+
+              <div class="mt-6 grid grid-cols-1 gap-6 lg:grid-cols-12">
+                <div class="rounded-lg border border-[#D7DED5] bg-white p-6 lg:col-span-4">
+                  <h3 class="border-b border-[#D7DED5] pb-3 text-base font-bold text-[#202A25]">
+                    Profil pengguna
+                  </h3>
+
+                  <div class="mt-5 flex flex-col items-center">
+                    <div class="relative h-28 w-28">
+                      <img
+                        id="profile-avatar"
+                        alt="Foto profil"
+                        width="112"
+                        height="112"
+                        class="hidden h-28 w-28 rounded-full border-2 border-[#DDE8DB] object-cover"
+                      />
+                      <span
+                        id="profile-avatar-fallback"
+                        class="trashgu-avatar-fallback h-28 w-28 border-2 border-[#DDE8DB] text-2xl"
+                        aria-hidden="true"
+                      >
+                        U
+                      </span>
+                    </div>
+
+                    <button
+                      type="button"
+                      id="avatar-upload-trigger"
+                      class="mt-4 inline-flex min-h-11 items-center justify-center rounded-md border border-[#244C3D] bg-[#F6F5EF] px-4 py-2 text-sm font-semibold text-[#244C3D] hover:bg-[#DDE8DB]"
+                    >
+                      Ganti foto profil
+                    </button>
+                    <input type="file" id="avatar-upload" class="sr-only" accept="image/*" />
+                    <div
+                      id="avatar-upload-message"
+                      class="mt-2 min-h-5 text-center text-xs font-medium"
+                      role="status"
+                      aria-live="polite"
+                    ></div>
+                  </div>
+
+                  <dl class="mt-5 space-y-3 border-t border-[#D7DED5] pt-4 text-sm">
+                    <div>
+                      <dt class="text-xs font-semibold uppercase tracking-wide text-[#526159]">Nama pengguna</dt>
+                      <dd id="profile-username" class="mt-0.5 break-words font-semibold text-[#202A25]">-</dd>
+                    </div>
+                    <div>
+                      <dt class="text-xs font-semibold uppercase tracking-wide text-[#526159]">Email</dt>
+                      <dd id="profile-email" class="mt-0.5 break-all text-[#405047]">-</dd>
+                    </div>
+                  </dl>
+                </div>
+
+                <div class="rounded-lg border border-[#D7DED5] bg-white p-6 lg:col-span-8">
+                  <h3 class="border-b border-[#D7DED5] pb-3 text-base font-bold text-[#202A25]">
+                    Ubah kata sandi
+                  </h3>
+                  <form id="changePasswordForm" class="mt-5 max-w-lg space-y-4">
+                    <div>
+                      <label for="old-password" class="block text-sm font-semibold text-[#202A25]">
+                        Kata sandi lama
+                      </label>
+                      <input
+                        type="password"
+                        id="old-password"
+                        required
+                        autocomplete="current-password"
+                        class="mt-1.5 block min-h-11 w-full rounded-md border border-[#AAB7AC] bg-white px-3.5 py-2.5 text-base text-[#202A25] focus:border-[#244C3D] focus:outline-none focus:ring-2 focus:ring-[#244C3D]"
+                      />
+                    </div>
+                    <div>
+                      <label for="new-password" class="block text-sm font-semibold text-[#202A25]">
+                        Kata sandi baru
+                      </label>
+                      <input
+                        type="password"
+                        id="new-password"
+                        required
+                        minlength="8"
+                        autocomplete="new-password"
+                        class="mt-1.5 block min-h-11 w-full rounded-md border border-[#AAB7AC] bg-white px-3.5 py-2.5 text-base text-[#202A25] focus:border-[#244C3D] focus:outline-none focus:ring-2 focus:ring-[#244C3D]"
+                      />
+                    </div>
+                    <div>
+                      <label for="confirm-password" class="block text-sm font-semibold text-[#202A25]">
+                        Konfirmasi kata sandi baru
+                      </label>
+                      <input
+                        type="password"
+                        id="confirm-password"
+                        required
+                        minlength="8"
+                        autocomplete="new-password"
+                        class="mt-1.5 block min-h-11 w-full rounded-md border border-[#AAB7AC] bg-white px-3.5 py-2.5 text-base text-[#202A25] focus:border-[#244C3D] focus:outline-none focus:ring-2 focus:ring-[#244C3D]"
+                      />
+                    </div>
+                    <div
+                      id="password-change-message"
+                      class="min-h-6 text-sm font-medium"
+                      role="status"
+                      aria-live="polite"
+                    ></div>
+                    <div class="pt-1">
+                      <button
+                        type="submit"
+                        id="submit-password-change"
+                        class="inline-flex min-h-11 items-center justify-center rounded-md bg-[#244C3D] px-5 py-2.5 text-sm font-semibold text-white hover:bg-[#163329]"
+                      >
+                        Simpan perubahan
+                      </button>
+                    </div>
+                  </form>
+                </div>
+              </div>
+            </section>
+          </div>
+        </main>
+      </div>
     </div>
-    
-     <!-- Modal Konfirmasi Hapus -->
-    <div id="delete-confirmation-modal" class="modal-overlay fixed inset-0 bg-black/60 hidden flex items-center justify-center p-4 z-50 opacity-0" role="dialog" aria-modal="true" aria-labelledby="delete-modal-title">
-        <div class="modal-content bg-white rounded-lg shadow-xl p-6 w-full max-w-md transform scale-95 text-center" tabindex="-1">
-            <h2 id="delete-modal-title" class="text-lg font-bold text-gray-900">Hapus riwayat?</h2>
-            <p class="text-sm text-gray-500 my-4">Tindakan ini tidak dapat dibatalkan. Apakah Anda yakin ingin melanjutkan?</p>
-            <div class="flex justify-center gap-4">
-                <button type="button" id="modal-cancel-delete" class="min-h-11 px-4 py-2 rounded-md text-sm font-medium bg-gray-200 hover:bg-gray-300">Batal</button>
-                <button type="button" id="modal-confirm-delete" class="min-h-11 px-4 py-2 rounded-md text-sm font-medium text-white bg-red-700 hover:bg-red-800">Ya, hapus</button>
-            </div>
+
+    <!-- Modal Konfirmasi Hapus -->
+    <div
+      id="delete-confirmation-modal"
+      class="modal-overlay fixed inset-0 z-50 hidden flex items-center justify-center bg-[#163329]/65 p-4 opacity-0"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="delete-modal-title"
+    >
+      <div
+        class="modal-content w-full max-w-md scale-95 rounded-lg border border-[#D7DED5] bg-white p-6 text-left"
+        tabindex="-1"
+      >
+        <h2 id="delete-modal-title" class="text-lg font-bold text-[#202A25]">Hapus riwayat klasifikasi?</h2>
+        <p class="mt-2 text-sm leading-relaxed text-[#405047]">
+          Item riwayat yang dihapus tidak dapat dikembalikan. Apakah Anda yakin ingin melanjutkan?
+        </p>
+        <div class="mt-6 flex flex-col-reverse justify-end gap-2 sm:flex-row">
+          <button
+            type="button"
+            id="modal-cancel-delete"
+            class="inline-flex min-h-11 items-center justify-center rounded-md border border-[#AAB7AC] bg-white px-4 py-2 text-sm font-semibold text-[#202A25] hover:bg-[#F6F5EF]"
+          >
+            Batal
+          </button>
+          <button
+            type="button"
+            id="modal-confirm-delete"
+            class="inline-flex min-h-11 items-center justify-center rounded-md bg-[#A12626] px-4 py-2 text-sm font-semibold text-white hover:bg-[#7F1D1D]"
+          >
+            Ya, hapus
+          </button>
         </div>
+      </div>
     </div>
-     <!-- Modal Lihat Detail -->
-    <div id="view-detail-modal" class="modal-overlay fixed inset-0 bg-black/60 hidden flex items-center justify-center p-4 z-50 opacity-0" role="dialog" aria-modal="true" aria-label="Detail hasil klasifikasi">
-        <div id="detail-content-wrapper" class="modal-content bg-green-700 text-white rounded-lg shadow-xl w-full max-w-2xl transform scale-95 flex flex-col md:flex-row overflow-hidden">
-             <!-- Konten detail dimuat oleh JS -->
-        </div>
+
+    <!-- Modal Lihat Detail -->
+    <div
+      id="view-detail-modal"
+      class="modal-overlay fixed inset-0 z-50 hidden flex items-center justify-center bg-[#163329]/65 p-4 opacity-0"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="detail-modal-title"
+    >
+      <div
+        id="detail-content-wrapper"
+        class="modal-content flex max-h-[90vh] w-full max-w-2xl scale-95 flex-col overflow-y-auto rounded-lg border border-[#D7DED5] bg-white text-[#202A25] md:flex-row md:overflow-hidden"
+        tabindex="-1"
+      >
+        <!-- Konten detail dimuat oleh JS -->
+      </div>
     </div>
+
     <script>
-    document.addEventListener('DOMContentLoaded', () => {
-        const API_BASE_URL = 'http://127.0.0.1:5000'; // Ubah ini agar tidak ada /api di akhir, karena akan ditambahkan di setiap fetch
+      document.addEventListener('DOMContentLoaded', () => {
+        const API_BASE_URL = 'http://127.0.0.1:5000';
         const sidebar = document.getElementById('dashboard-sidebar');
         const sidebarToggle = document.getElementById('sidebar-toggle-button');
+        const sidebarClose = document.getElementById('sidebar-close-button');
         const sidebarOverlay = document.getElementById('sidebar-overlay');
+        const headerSectionLabel = document.getElementById('header-section-label');
         const navLinks = document.querySelectorAll('.sidebar-item');
         const contentPages = document.querySelectorAll('.page-content');
         const userMenuButton = document.getElementById('user-menu-button');
@@ -251,420 +562,740 @@
         window.charts = {};
         let allHistories = [];
         let previouslyFocusedElement = null;
-         // --- Navigasi & UI ---
-        function switchPage( pageId ) {
-            contentPages.forEach( page  =>  page .classList.add('hidden'));
-            document.getElementById( pageId )?.classList.remove('hidden');
-            navLinks.forEach( link  => {
-                 link .classList.toggle('active',  link .dataset.page ===  pageId );
-            });
-            if (window.innerWidth < 768) {
-                sidebar.classList.add('-translate-x-full');
-                sidebarOverlay.classList.add('hidden');
-            }
-        }
-        navLinks.forEach( link  => {
-            if ( link .dataset.page) {
-                 link .addEventListener('click', ( e ) => { 
-                     e .preventDefault(); 
-                     switchPage( link .dataset.page); 
-                });
-            }
-        });
-        const viewAllActivitiesBtn = document.getElementById('view-all-activities');
-        if(viewAllActivitiesBtn) {
-            viewAllActivitiesBtn.addEventListener('click', ( e ) => {
-                 e .preventDefault();
-                switchPage('page-riwayat');
-            });
-        }
-        const toggleSidebar = () => {
-            sidebar.classList.toggle('-translate-x-full');
-            sidebarOverlay.classList.toggle('hidden');
-            const isOpen = !sidebar.classList.contains('-translate-x-full');
-            sidebarToggle.setAttribute('aria-expanded', String(isOpen));
-            sidebarToggle.setAttribute('aria-label', isOpen ? 'Tutup navigasi' : 'Buka navigasi');
+
+        // --- Navigasi & Hash Routing ---
+        const HASH_TO_PAGE = {
+          '': 'page-dashboard',
+          '#dashboard': 'page-dashboard',
+          '#riwayat': 'page-riwayat',
+          '#statistik': 'page-statistik',
+          '#pengaturan': 'page-pengaturan',
         };
-        sidebarToggle.addEventListener('click', toggleSidebar);
-        sidebarOverlay.addEventListener('click', toggleSidebar);
-        if (userMenuButton) {
-            userMenuButton.addEventListener('click', () => {
-                userMenuDropdown.classList.toggle('hidden');
-                userMenuButton.setAttribute('aria-expanded', String(!userMenuDropdown.classList.contains('hidden')));
-            });
-            document.addEventListener('click', ( e ) => {
-                if (!userMenuButton.contains( e .target) && !userMenuDropdown.contains( e .target)) {
-                    userMenuDropdown.classList.add('hidden');
-                    userMenuButton.setAttribute('aria-expanded', 'false');
-                }
-            });
-            userMenuDropdown.querySelector('[data-page]')?.addEventListener('click', ( e ) => {
-                 e .preventDefault();
-                userMenuDropdown.classList.add('hidden');
-                userMenuButton.setAttribute('aria-expanded', 'false');
-                switchPage( e .target.dataset.page);
-            });
+        const PAGE_TO_HASH = {
+          'page-dashboard': '#dashboard',
+          'page-riwayat': '#riwayat',
+          'page-statistik': '#statistik',
+          'page-pengaturan': '#pengaturan',
+        };
+        const PAGE_LABELS = {
+          'page-dashboard': 'Dashboard',
+          'page-riwayat': 'Riwayat',
+          'page-statistik': 'Statistik',
+          'page-pengaturan': 'Pengaturan',
+        };
+
+        function getPageIdFromHash() {
+          const rawHash = (window.location.hash || '').toLowerCase();
+          return HASH_TO_PAGE[rawHash] || 'page-dashboard';
         }
-        function handleLogout( e ) { 
-             e .preventDefault(); 
-            localStorage.clear(); 
-            window.location.href = './login.html';
+
+        function closeMobileSidebar(returnFocus = false) {
+          if (!sidebar || sidebar.classList.contains('-translate-x-full')) return;
+          sidebar.classList.add('-translate-x-full');
+          sidebarOverlay?.classList.add('hidden');
+          sidebarToggle?.setAttribute('aria-expanded', 'false');
+          sidebarToggle?.setAttribute('aria-label', 'Buka navigasi');
+          if (returnFocus) sidebarToggle?.focus();
         }
-        document.getElementById('logout-button').addEventListener('click', handleLogout);
-        document.getElementById('logout-button-dropdown').addEventListener('click', handleLogout);
-         // --- Fetch Data ---
-        async function fetchData() {
-            const authToken = localStorage.getItem('authToken');
-            if (!authToken) { handleLogout(new Event('click')); return; }
-            try {
-                dashboardLoadError?.classList.add('hidden');
-                const [statsRes, historyRes] = await Promise.all([
-                    fetch(`${API_BASE_URL}/api/statistics`, { headers: { 'Authorization': `Bearer ${authToken}` }}),
-                    fetch(`${API_BASE_URL}/api/history`, { headers: { 'Authorization': `Bearer ${authToken}` }})
-                ]);
-                if (statsRes.status === 401 || historyRes.status === 401) { handleLogout(new Event('click')); return; }
-                if (!statsRes.ok) throw new Error(`Gagal memuat statistik: ${statsRes.statusText}`);
-                if (!historyRes.ok) throw new Error(`Gagal memuat riwayat: ${historyRes.statusText}`);
-                const statsData = await statsRes.json();
-                const historyData = await historyRes.json();
-                allHistories = historyData.histories || [];
-                updateUI(statsData, allHistories);
-            } catch (error) {
-                console.error("Error fetching data:", error);
-                dashboardLoadError?.classList.remove('hidden');
-                document.getElementById('loading-history')?.classList.add('hidden');
-                document.getElementById('loading-all-history')?.classList.add('hidden');
+
+        function switchPage(pageId, options = {}) {
+          const { updateHash = true } = options;
+          const resolvedPageId = PAGE_TO_HASH[pageId] ? pageId : 'page-dashboard';
+          contentPages.forEach((page) => page.classList.add('hidden'));
+          document.getElementById(resolvedPageId)?.classList.remove('hidden');
+
+          if (headerSectionLabel) {
+            headerSectionLabel.textContent = PAGE_LABELS[resolvedPageId] || 'Dashboard';
+          }
+
+          navLinks.forEach((link) => {
+            if (!link.dataset.page) return;
+            const isActive = link.dataset.page === resolvedPageId;
+            link.classList.toggle('active', isActive);
+            if (isActive) {
+              link.setAttribute('aria-current', 'page');
+            } else {
+              link.removeAttribute('aria-current');
             }
+          });
+
+          if (updateHash) {
+            const targetHash = PAGE_TO_HASH[resolvedPageId];
+            if (window.location.hash.toLowerCase() !== targetHash) {
+              window.history.pushState({ pageId: resolvedPageId }, '', targetHash);
+            }
+          }
+
+          if (window.innerWidth < 768) {
+            closeMobileSidebar(false);
+          }
+        }
+
+        window.addEventListener('hashchange', () => {
+          switchPage(getPageIdFromHash(), { updateHash: false });
+        });
+        window.addEventListener('popstate', () => {
+          switchPage(getPageIdFromHash(), { updateHash: false });
+        });
+
+        navLinks.forEach((link) => {
+          if (link.dataset.page) {
+            link.addEventListener('click', (e) => {
+              e.preventDefault();
+              switchPage(link.dataset.page);
+            });
+          }
+        });
+
+        const viewAllActivitiesBtn = document.getElementById('view-all-activities');
+        viewAllActivitiesBtn?.addEventListener('click', (e) => {
+          e.preventDefault();
+          switchPage('page-riwayat');
+        });
+
+        const toggleSidebar = () => {
+          const isClosed = sidebar.classList.contains('-translate-x-full');
+          sidebar.classList.toggle('-translate-x-full', !isClosed);
+          sidebarOverlay.classList.toggle('hidden', !isClosed);
+          sidebarToggle.setAttribute('aria-expanded', String(isClosed));
+          sidebarToggle.setAttribute('aria-label', isClosed ? 'Tutup navigasi' : 'Buka navigasi');
+        };
+        sidebarToggle?.addEventListener('click', toggleSidebar);
+        sidebarClose?.addEventListener('click', () => closeMobileSidebar(true));
+        sidebarOverlay?.addEventListener('click', () => closeMobileSidebar(true));
+
+        if (userMenuButton && userMenuDropdown) {
+          const closeUserMenu = (returnFocus = false) => {
+            if (userMenuDropdown.classList.contains('hidden')) return;
+            userMenuDropdown.classList.add('hidden');
+            userMenuButton.setAttribute('aria-expanded', 'false');
+            if (returnFocus) userMenuButton.focus();
+          };
+          userMenuButton.addEventListener('click', (e) => {
+            e.stopPropagation();
+            const willOpen = userMenuDropdown.classList.contains('hidden');
+            userMenuDropdown.classList.toggle('hidden', !willOpen);
+            userMenuButton.setAttribute('aria-expanded', String(willOpen));
+          });
+          document.addEventListener('click', (e) => {
+            if (!userMenuButton.contains(e.target) && !userMenuDropdown.contains(e.target)) {
+              closeUserMenu(false);
+            }
+          });
+          document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+              if (!userMenuDropdown.classList.contains('hidden')) {
+                closeUserMenu(true);
+              }
+              if (window.innerWidth < 768 && !sidebar.classList.contains('-translate-x-full')) {
+                closeMobileSidebar(true);
+              }
+            }
+          });
+          userMenuDropdown.querySelector('[data-page]')?.addEventListener('click', (e) => {
+            e.preventDefault();
+            closeUserMenu(false);
+            switchPage(e.currentTarget.dataset.page);
+          });
+        }
+
+        function handleLogout(e) {
+          e.preventDefault();
+          if (window.TrashGuSession) {
+            window.TrashGuSession.clearSessionStorage();
+          } else {
+            localStorage.removeItem('authToken');
+            localStorage.removeItem('currentUser');
+            localStorage.removeItem('userAvatar');
+          }
+          window.location.href = './login.html';
+        }
+        document.getElementById('logout-button')?.addEventListener('click', handleLogout);
+        document.getElementById('logout-button-dropdown')?.addEventListener('click', handleLogout);
+
+        // --- Fetch Data ---
+        async function fetchData() {
+          const authToken = localStorage.getItem('authToken');
+          if (!authToken) {
+            handleLogout(new Event('click'));
+            return;
+          }
+          try {
+            dashboardLoadError?.classList.add('hidden');
+            const [statsRes, historyRes] = await Promise.all([
+              fetch(`${API_BASE_URL}/api/statistics`, { headers: { Authorization: `Bearer ${authToken}` } }),
+              fetch(`${API_BASE_URL}/api/history`, { headers: { Authorization: `Bearer ${authToken}` } }),
+            ]);
+            if (statsRes.status === 401 || historyRes.status === 401) {
+              handleLogout(new Event('click'));
+              return;
+            }
+            if (!statsRes.ok) throw new Error(`Gagal memuat statistik: ${statsRes.statusText}`);
+            if (!historyRes.ok) throw new Error(`Gagal memuat riwayat: ${historyRes.statusText}`);
+            const statsData = await statsRes.json();
+            const historyData = await historyRes.json();
+            allHistories = historyData.histories || [];
+            updateUI(statsData, allHistories);
+          } catch (error) {
+            console.error('Error fetching data:', error);
+            dashboardLoadError?.classList.remove('hidden');
+            document.getElementById('loading-history')?.classList.add('hidden');
+            document.getElementById('loading-all-history')?.classList.add('hidden');
+          }
         }
         retryDashboardLoad?.addEventListener('click', fetchData);
-         // --- Update UI ---
-        function updateUI( statsData ,  histories ) {
-            updateUserUI();
-            updateStatsUI( statsData );
-            updateRecentHistoryUI( histories );
-            updateAllHistoryUI( histories );
-            renderPieChart('pie-chart-dashboard',  statsData .category_counts);
-            renderPieChart('pie-chart-statistik',  statsData .category_counts);
+
+        function escapeHtml(text) {
+          return String(text ?? '')
+            .replace(/&/g, '&amp;')
+            .replace(/</g, '&lt;')
+            .replace(/>/g, '&gt;')
+            .replace(/"/g, '&quot;')
+            .replace(/'/g, '&#39;');
         }
-         // --- Update User UI ---
+
+        function resolveHistoryImageUrl(imageUrl) {
+          if (!imageUrl || typeof imageUrl !== 'string') return null;
+          const trimmed = imageUrl.trim();
+          if (!trimmed) return null;
+          if (/^https?:\/\//i.test(trimmed)) return trimmed;
+          return trimmed.startsWith('/') ? `${API_BASE_URL}${trimmed}` : `${API_BASE_URL}/${trimmed}`;
+        }
+
+        function getCategoryStyle(category) {
+          const upper = String(category || '').toUpperCase();
+          if (upper === 'ORGANIK') {
+            return { dot: 'bg-[#C25E1A]', text: 'text-[#8C3F0E]', label: 'ORGANIK' };
+          }
+          if (upper === 'ANORGANIK') {
+            return { dot: 'bg-[#244C3D]', text: 'text-[#244C3D]', label: 'ANORGANIK' };
+          }
+          return { dot: 'bg-[#526159]', text: 'text-[#405047]', label: upper || 'RESIDU' };
+        }
+
+        // --- Update UI ---
+        function updateUI(statsData, histories) {
+          updateUserUI();
+          updateStatsUI(statsData);
+          updateRecentHistoryUI(histories);
+          updateAllHistoryUI(histories);
+          renderPieChart('pie-chart-dashboard', statsData.category_counts || {});
+          renderPieChart('pie-chart-statistik', statsData.category_counts || {});
+        }
+
         function updateUserUI() {
-            try {
-                const currentUser = JSON.parse(localStorage.getItem('currentUser'));
-                if (!currentUser) return;
-                const displayName = currentUser.namaPengguna || 'User';
-                document.getElementById('user-name-placeholder').textContent = displayName.split(' ')[0];
-                document.getElementById('dashboard-greeting').textContent = `Halo, ${displayName}!`;
-                document.getElementById('profile-username').textContent = displayName;
-                document.getElementById('profile-email').textContent = currentUser.email || '-';
-                const savedAvatar = localStorage.getItem('userAvatar');
-                // Menggunakan API_BASE_URL untuk gambar avatar jika URL-nya relatif
-                if (savedAvatar) {
-                    const avatarSrc = /^https?:\/\//.test(savedAvatar) ? savedAvatar : API_BASE_URL + savedAvatar;
-                    document.getElementById('navbar-user-avatar').src = avatarSrc;
-                    document.getElementById('profile-avatar').src = avatarSrc;
-                }
-            } catch(e) { console.error("Could not parse user data from localStorage", e); }
-        }
-         // --- Update Stats UI ---
-        function updateStatsUI( data ) {
-             if (data) {
-                const categoryCounts = data.category_counts || {};
-                document.getElementById('stats-total').textContent = data.total_classifications || 0;
-                document.getElementById('stats-organik').textContent = categoryCounts.ORGANIK || 0;
-                document.getElementById('stats-anorganik').textContent = categoryCounts.ANORGANIK || 0;
-                document.getElementById('stats-residu').textContent = categoryCounts.RESIDU || 0;
-                const statsCloneContainer = document.getElementById('statistics-summary-clone');
-                const originalCards = document.querySelectorAll('#page-dashboard .grid.grid-cols-1.sm\\:grid-cols-2 > div');
-                if (statsCloneContainer) {
-                    statsCloneContainer.innerHTML = '';
-                    originalCards.forEach( card  => {
-                        statsCloneContainer.appendChild( card .cloneNode(true));
-                    });
-                }
-             }
-        }
-        
-         // --- Update Recent History UI ---
-        function updateRecentHistoryUI( histories ) {
-             const container = document.getElementById('recent-activity-list');
-            if (!container) return;
-            container.innerHTML = '';
-            if (! histories  ||  histories .length === 0) {
-                container.innerHTML = '<div class="rounded-lg bg-[#F6F5EF] p-4 text-center"><p class="font-semibold text-[#202A25]">Belum ada aktivitas.</p><p class="mt-1 text-sm text-[#526159]">Mulai klasifikasi untuk melihat ringkasan terbaru di sini.</p><a class="mt-3 inline-flex min-h-11 items-center font-semibold text-[#244C3D] underline underline-offset-4" href="./klasifikasi.html">Klasifikasi gambar</a></div>';
-                return;
+          try {
+            const currentUser = JSON.parse(localStorage.getItem('currentUser'));
+            if (!currentUser) return;
+            const displayName =
+              currentUser.namaPengguna || (currentUser.email ? currentUser.email.split('@')[0] : 'User');
+            document.getElementById('user-name-placeholder').textContent = displayName;
+            document.getElementById('dashboard-greeting').textContent = `Halo, ${displayName}!`;
+            document.getElementById('profile-username').textContent = displayName;
+            document.getElementById('profile-email').textContent = currentUser.email || '-';
+
+            const navImg = document.getElementById('navbar-user-avatar');
+            const navFallback = document.getElementById('navbar-user-avatar-fallback');
+            const profileImg = document.getElementById('profile-avatar');
+            const profileFallback = document.getElementById('profile-avatar-fallback');
+
+            if (window.TrashGuSession) {
+              window.TrashGuSession.applyAvatarElement(navImg, navFallback, currentUser);
+              window.TrashGuSession.applyAvatarElement(profileImg, profileFallback, currentUser);
             }
-             histories .slice(0, 3).forEach( item  => {
-                const accuracy = ( item .accuracy * 100).toFixed(0);
-                const categoryColor =  item .classification_result === 'ORGANIK' ? 'text-orange-600' : 'text-gray-600';
-                const accuracyColor = accuracy > 85 ? 'bg-green-100 text-green-700' : 'bg-yellow-100 text-yellow-700';
-                const itemEl = document.createElement('div');
-                itemEl.className = 'flex items-start gap-4 py-3 border-b last:border-b-0'; 
-                itemEl.innerHTML = `
-                    <div class="flex-1 min-w-0">
-                        <p class="font-semibold text-gray-800" title="${ item .filename || 'Gambar'}">
-                           ${ item .filename || 'Gambar'} - <span class="font-bold ${categoryColor}">${ item .classification_result}</span>
-                        </p>
-                        <p class="text-sm text-gray-500 mt-1">${new Date( item .timestamp).toLocaleString('id-ID', { day: 'numeric', month: 'long', year: 'numeric', hour:'2-digit', minute: '2-digit'})}</p>
-                    </div>
-                    <div class="ml-auto flex-shrink-0">
-                        <span class="font-bold text-xs py-1 px-2 rounded-full ${accuracyColor}">${accuracy}%</span>
-                    </div>
-                `;
-                container.appendChild(itemEl);
-            });
+          } catch (e) {
+            console.error('Could not parse user data from localStorage', e);
+          }
         }
-        
-         // --- Update All History UI (Responsif) ---
-        function updateAllHistoryUI( histories ) {
-            const container = document.getElementById('all-history-items-container');
-            const loader = document.getElementById('loading-all-history');
-            if(!container || !loader) return;
-            container.innerHTML = '';
-            if (! histories  ||  histories .length === 0) {
-                container.innerHTML = '<div class="px-4 py-10 text-center"><p class="font-semibold text-[#202A25]">Riwayat masih kosong.</p><p class="mt-1 text-sm text-[#526159]">Hasil pengguna yang masuk akan tersimpan setelah klasifikasi berhasil.</p><a class="mt-3 inline-flex min-h-11 items-center font-semibold text-[#244C3D] underline underline-offset-4" href="./klasifikasi.html">Buat klasifikasi pertama</a></div>';
-                loader.classList.add('hidden');
-                return;
-            }
-             histories .forEach( item  => {
-                const accuracy = ( item .accuracy * 100).toFixed(0);
-                const badgeColor = accuracy > 85 ? 'bg-green-100 text-green-700' : accuracy > 60 ? 'bg-yellow-100 text-yellow-700' : 'bg-red-100 text-red-700';
-                const itemEl = document.createElement('div');
-                itemEl.className = 'p-4 flex flex-col sm:flex-row sm:justify-between sm:items-center gap-4 hover:bg-gray-50';
-                itemEl.innerHTML = `
-                    <div class="flex items-center gap-4 w-full sm:w-auto">
-                        <img src="${ item .image_url ? API_BASE_URL +  item .image_url : 'https://placehold.co/48x48'}" alt="${ item .filename}" class="w-12 h-12 rounded-lg object-cover flex-shrink-0">
-                        <div class="flex-1 min-w-0">
-                            <p class="font-semibold text-gray-800 truncate" title="${ item .filename || 'Gambar'}">${ item .filename || 'Gambar'}</p>
-                            <p class="mt-1 text-xs text-[#526159]">${new Date( item .timestamp).toLocaleString('id-ID', { dateStyle: 'long', timeStyle: 'short' })}</p>
-                        </div>
-                    </div>
-                    <div class="flex items-center gap-4 w-full sm:w-auto justify-end">
-                        <span class="font-bold text-sm py-1 px-3 rounded-full ${badgeColor}">${accuracy}%</span>
-                        <span class="font-semibold text-sm w-24 text-center">${ item .classification_result}</span>
-                        <button type="button" aria-label="Lihat detail ${ item .filename || 'gambar'}" class="view-button inline-flex h-11 w-11 items-center justify-center rounded-lg text-[#526159] hover:bg-[#DDE8DB] hover:text-[#244C3D]" data-history-id="${ item .id}"><i class="fas fa-eye fa-lg" aria-hidden="true"></i></button>
-                        <button type="button" aria-label="Hapus riwayat ${ item .filename || 'gambar'}" class="delete-button inline-flex h-11 w-11 items-center justify-center rounded-lg text-[#8B2923] hover:bg-[#FFF3F1]" data-history-id="${ item .id}"><i class="fas fa-trash-alt fa-lg" aria-hidden="true"></i></button>
-                    </div>`;
-                container.appendChild(itemEl);
+
+        function updateStatsUI(data) {
+          if (!data) return;
+          const counts = data.category_counts || {};
+          const total = data.total_classifications || 0;
+          const organik = counts.ORGANIK || 0;
+          const anorganik = counts.ANORGANIK || 0;
+          const residu = counts.RESIDU || 0;
+
+          document.getElementById('stats-total').textContent = total;
+          document.getElementById('stats-organik').textContent = organik;
+          document.getElementById('stats-anorganik').textContent = anorganik;
+          document.getElementById('stats-residu').textContent = residu;
+
+          const statsCloneContainer = document.getElementById('statistics-summary-clone');
+          if (statsCloneContainer) {
+            statsCloneContainer.innerHTML = `
+              <div class="bg-[#DDE8DB]/55 p-5 sm:border-b sm:border-r sm:border-[#D7DED5] lg:border-b-0 lg:border-r-0">
+                <p class="text-xs font-semibold uppercase tracking-wide text-[#244C3D]">Total klasifikasi</p>
+                <p class="mt-2 text-3xl font-bold tabular-nums text-[#202A25]">${total}</p>
+                <p class="mt-1 text-xs text-[#405047]">Semua kategori tercatat</p>
+              </div>
+              <div class="p-5 sm:border-b sm:border-[#D7DED5] lg:border-b-0">
+                <div class="flex items-center gap-2"><span class="h-2.5 w-2.5 rounded-full bg-[#C25E1A]" aria-hidden="true"></span><p class="text-xs font-semibold uppercase tracking-wide text-[#405047]">Organik</p></div>
+                <p class="mt-2 text-2xl font-bold tabular-nums text-[#202A25]">${organik}</p>
+                <p class="mt-1 text-xs text-[#526159]">Sisa hayati / kompos</p>
+              </div>
+              <div class="p-5 sm:border-r sm:border-[#D7DED5] lg:border-r-0">
+                <div class="flex items-center gap-2"><span class="h-2.5 w-2.5 rounded-full bg-[#244C3D]" aria-hidden="true"></span><p class="text-xs font-semibold uppercase tracking-wide text-[#405047]">Anorganik</p></div>
+                <p class="mt-2 text-2xl font-bold tabular-nums text-[#202A25]">${anorganik}</p>
+                <p class="mt-1 text-xs text-[#526159]">Dapat didaur ulang</p>
+              </div>
+              <div class="p-5">
+                <div class="flex items-center gap-2"><span class="h-2.5 w-2.5 rounded-full bg-[#526159]" aria-hidden="true"></span><p class="text-xs font-semibold uppercase tracking-wide text-[#405047]">Residu</p></div>
+                <p class="mt-2 text-2xl font-bold tabular-nums text-[#202A25]">${residu}</p>
+                <p class="mt-1 text-xs text-[#526159]">Penanganan khusus</p>
+              </div>`;
+          }
+        }
+
+        function updateRecentHistoryUI(histories) {
+          const container = document.getElementById('recent-activity-list');
+          if (!container) return;
+          container.innerHTML = '';
+          if (!histories || histories.length === 0) {
+            container.innerHTML = `
+              <div class="py-8 text-center">
+                <p class="font-semibold text-[#202A25]">Belum ada aktivitas.</p>
+                <p class="mt-1 text-sm text-[#526159]">Mulai klasifikasi untuk melihat ringkasan terbaru di sini.</p>
+                <a class="mt-3 inline-flex min-h-11 items-center font-semibold text-[#244C3D] underline underline-offset-4" href="./klasifikasi.html">Klasifikasi gambar</a>
+              </div>`;
+            return;
+          }
+
+          histories.slice(0, 3).forEach((item) => {
+            const accuracy = ((item.accuracy || 0) * 100).toFixed(0);
+            const cat = getCategoryStyle(item.classification_result);
+            const safeName = escapeHtml(item.filename || 'Gambar');
+            const dateStr = new Date(item.timestamp).toLocaleString('id-ID', {
+              day: 'numeric',
+              month: 'short',
+              year: 'numeric',
+              hour: '2-digit',
+              minute: '2-digit',
             });
+            const row = document.createElement('div');
+            row.className = 'flex items-start justify-between gap-3 py-3';
+            row.innerHTML = `
+              <div class="min-w-0 flex-1">
+                <p class="truncate text-sm font-semibold text-[#202A25]" title="${safeName}">${safeName}</p>
+                <div class="mt-1 flex flex-wrap items-center gap-x-2 gap-y-0.5 text-xs text-[#526159]">
+                  <span class="inline-flex items-center gap-1.5 font-semibold ${cat.text}">
+                    <span class="h-2 w-2 rounded-full ${cat.dot}" aria-hidden="true"></span>${escapeHtml(cat.label)}
+                  </span>
+                  <span aria-hidden="true">·</span>
+                  <span>${dateStr}</span>
+                </div>
+              </div>
+              <span class="shrink-0 text-sm font-bold tabular-nums text-[#202A25]">${accuracy}%</span>`;
+            container.appendChild(row);
+          });
+        }
+
+        function attachFallbackImageHandlers(rootEl) {
+          rootEl.querySelectorAll('img[data-fallback-img]').forEach((img) => {
+            const fallback = img.nextElementSibling;
+            const showFallback = () => {
+              img.classList.add('hidden');
+              img.removeAttribute('src');
+              if (fallback) fallback.classList.remove('hidden');
+            };
+            img.addEventListener('error', showFallback, { once: true });
+            if (img.complete && img.naturalWidth === 0) {
+              showFallback();
+            }
+          });
+        }
+
+        function updateAllHistoryUI(histories) {
+          const container = document.getElementById('all-history-items-container');
+          const loader = document.getElementById('loading-all-history');
+          if (!container || !loader) return;
+          container.innerHTML = '';
+
+          if (!histories || histories.length === 0) {
+            container.innerHTML = `
+              <div class="px-4 py-10 text-center">
+                <p class="font-semibold text-[#202A25]">Riwayat masih kosong.</p>
+                <p class="mt-1 text-sm text-[#526159]">Hasil klasifikasi akun yang masuk akan tersimpan di sini.</p>
+                <a class="mt-3 inline-flex min-h-11 items-center font-semibold text-[#244C3D] underline underline-offset-4" href="./klasifikasi.html">Buat klasifikasi pertama</a>
+              </div>`;
             loader.classList.add('hidden');
+            return;
+          }
+
+          histories.forEach((item) => {
+            const accuracy = ((item.accuracy || 0) * 100).toFixed(0);
+            const cat = getCategoryStyle(item.classification_result);
+            const safeName = escapeHtml(item.filename || 'Gambar');
+            const imgUrl = resolveHistoryImageUrl(item.image_url);
+            const dateStr = new Date(item.timestamp).toLocaleString('id-ID', {
+              dateStyle: 'medium',
+              timeStyle: 'short',
+            });
+
+            const thumbHtml = imgUrl
+              ? `<img src="${escapeHtml(imgUrl)}" data-fallback-img="true" alt="Pratinjau ${safeName}" width="56" height="56" class="h-14 w-14 shrink-0 rounded-md border border-[#D7DED5] object-cover" />
+                 <div class="dash-thumb-fallback hidden h-14 w-14 shrink-0 rounded-md p-1" role="img" aria-label="Pratinjau tidak tersedia">
+                   <i class="fas fa-image text-xs text-[#526159]" aria-hidden="true"></i>
+                   <span class="mt-0.5 text-[9px] font-semibold leading-tight">Pratinjau tidak tersedia</span>
+                 </div>`
+              : `<div class="dash-thumb-fallback h-14 w-14 shrink-0 rounded-md p-1" role="img" aria-label="Pratinjau tidak tersedia">
+                   <i class="fas fa-image text-xs text-[#526159]" aria-hidden="true"></i>
+                   <span class="mt-0.5 text-[9px] font-semibold leading-tight">Pratinjau tidak tersedia</span>
+                 </div>`;
+
+            const itemEl = document.createElement('div');
+            itemEl.className =
+              'flex flex-col gap-3 px-4 py-4 hover:bg-[#F6F5EF]/70 sm:flex-row sm:items-center sm:justify-between sm:px-5';
+            itemEl.innerHTML = `
+              <div class="flex min-w-0 flex-1 items-center gap-3.5">
+                ${thumbHtml}
+                <div class="min-w-0 flex-1">
+                  <p class="truncate text-sm font-semibold text-[#202A25]" title="${safeName}">${safeName}</p>
+                  <p class="mt-0.5 text-xs text-[#526159]">${dateStr}</p>
+                  <div class="mt-1 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs sm:hidden">
+                    <span class="inline-flex items-center gap-1.5 font-semibold ${cat.text}">
+                      <span class="h-2 w-2 rounded-full ${cat.dot}" aria-hidden="true"></span>${escapeHtml(cat.label)}
+                    </span>
+                    <span class="font-bold tabular-nums text-[#202A25]">Confidence ${accuracy}%</span>
+                  </div>
+                </div>
+              </div>
+              <div class="flex shrink-0 items-center justify-between gap-4 sm:justify-end">
+                <div class="hidden items-center gap-4 sm:flex">
+                  <span class="inline-flex min-w-[6.5rem] items-center gap-1.5 text-xs font-semibold ${cat.text}">
+                    <span class="h-2 w-2 rounded-full ${cat.dot}" aria-hidden="true"></span>${escapeHtml(cat.label)}
+                  </span>
+                  <span class="w-14 text-right text-sm font-bold tabular-nums text-[#202A25]">${accuracy}%</span>
+                </div>
+                <div class="flex items-center gap-1">
+                  <button
+                    type="button"
+                    aria-label="Lihat detail ${safeName}"
+                    class="view-button inline-flex h-11 w-11 items-center justify-center rounded-md text-[#244C3D] hover:bg-[#DDE8DB]"
+                    data-history-id="${item.id}"
+                  >
+                    <i class="fas fa-eye" aria-hidden="true"></i>
+                  </button>
+                  <button
+                    type="button"
+                    aria-label="Hapus riwayat ${safeName}"
+                    class="delete-button inline-flex h-11 w-11 items-center justify-center rounded-md text-[#8B2923] hover:bg-[#FFF3F1]"
+                    data-history-id="${item.id}"
+                  >
+                    <i class="fas fa-trash-alt" aria-hidden="true"></i>
+                  </button>
+                </div>
+              </div>`;
+            container.appendChild(itemEl);
+          });
+
+          attachFallbackImageHandlers(container);
+          loader.classList.add('hidden');
         }
-         // --- FUNGSI MODAL DIPERBARUI TOTAL ---
+
+        // --- Modals ---
         const deleteModal = document.getElementById('delete-confirmation-modal');
         const viewModal = document.getElementById('view-detail-modal');
         let historyIdToAction = null;
-        function openModal( modal ) {
-            previouslyFocusedElement = document.activeElement;
-             modal .classList.remove('hidden');
-            setTimeout(() => {
-                 modal .classList.remove('opacity-0');
-                 modal .querySelector('.modal-content').classList.remove('scale-95');
-                 modal.querySelector('button')?.focus();
-            }, 10);
+
+        function openModal(modal) {
+          previouslyFocusedElement = document.activeElement;
+          modal.classList.remove('hidden');
+          setTimeout(() => {
+            modal.classList.remove('opacity-0');
+            modal.querySelector('.modal-content')?.classList.remove('scale-95');
+            modal.querySelector('button')?.focus();
+          }, 10);
         }
-        function closeModal( modal ) {
-             modal .querySelector('.modal-content').classList.add('scale-95');
-             modal .classList.add('opacity-0');
-            setTimeout(() => {
-                modal.classList.add('hidden');
-                previouslyFocusedElement?.focus();
-            }, 300);
+
+        function closeModal(modal) {
+          modal.querySelector('.modal-content')?.classList.add('scale-95');
+          modal.classList.add('opacity-0');
+          setTimeout(() => {
+            modal.classList.add('hidden');
+            previouslyFocusedElement?.focus();
+          }, 200);
         }
-        
-        function openViewModal( historyId ) {
-            const item = allHistories.find( h  =>  h .id ==  historyId );
-            if (!item) return;
-            const accuracy = (item.accuracy * 100);
-            const detailWrapper = document.getElementById('detail-content-wrapper');
-            detailWrapper.innerHTML = `
-                <div class="w-full md:w-1/2 flex-shrink-0 bg-gray-200">
-                    <img src="${item.image_url ? API_BASE_URL + item.image_url : 'https://placehold.co/400x400'}" alt="${item.filename || 'Gambar hasil klasifikasi'}" class="w-full h-full object-contain">
+
+        function openViewModal(historyId) {
+          const item = allHistories.find((h) => h.id == historyId);
+          if (!item) return;
+          const accuracy = (item.accuracy || 0) * 100;
+          const cat = getCategoryStyle(item.classification_result);
+          const safeName = escapeHtml(item.filename || 'Gambar hasil klasifikasi');
+          const safeSpecific = escapeHtml(item.specific_waste_name || 'Tidak diketahui');
+          const safeSuggestion = escapeHtml(item.handling_suggestion || 'Tidak ada saran penanganan.');
+          const imgUrl = resolveHistoryImageUrl(item.image_url);
+          const dateStr = new Date(item.timestamp).toLocaleString('id-ID', {
+            dateStyle: 'full',
+            timeStyle: 'short',
+          });
+
+          const detailMediaHtml = imgUrl
+            ? `<img src="${escapeHtml(imgUrl)}" data-fallback-img="true" alt="Pratinjau ${safeName}" class="h-64 w-full object-contain md:h-full" />
+               <div class="dash-thumb-fallback hidden h-64 w-full p-6 md:h-full" role="img" aria-label="Pratinjau tidak tersedia">
+                 <i class="fas fa-image text-2xl text-[#526159]" aria-hidden="true"></i>
+                 <p class="mt-3 text-sm font-semibold text-[#202A25]">Pratinjau tidak tersedia</p>
+                 <p class="mt-1 max-w-xs text-xs text-[#526159]">Berkas gambar lama sudah tidak tersimpan di server lokal.</p>
+               </div>`
+            : `<div class="dash-thumb-fallback h-64 w-full p-6 md:h-full" role="img" aria-label="Pratinjau tidak tersedia">
+                 <i class="fas fa-image text-2xl text-[#526159]" aria-hidden="true"></i>
+                 <p class="mt-3 text-sm font-semibold text-[#202A25]">Pratinjau tidak tersedia</p>
+                 <p class="mt-1 max-w-xs text-xs text-[#526159]">Berkas gambar tidak tersedia untuk riwayat ini.</p>
+               </div>`;
+
+          const detailWrapper = document.getElementById('detail-content-wrapper');
+          detailWrapper.innerHTML = `
+            <div class="flex w-full shrink-0 items-center justify-center bg-[#F6F5EF] p-4 md:w-5/12 md:border-r md:border-[#D7DED5]">
+              ${detailMediaHtml}
+            </div>
+            <div class="flex flex-1 flex-col p-6">
+              <div class="flex items-start justify-between gap-3">
+                <div>
+                  <span class="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wide ${cat.text}">
+                    <span class="h-2.5 w-2.5 rounded-full ${cat.dot}" aria-hidden="true"></span>${escapeHtml(cat.label)}
+                  </span>
+                  <h2 id="detail-modal-title" class="mt-1 text-2xl font-bold text-[#202A25]">${safeSpecific}</h2>
                 </div>
-                <div class="p-6 flex flex-col">
-                    <span class="text-xs font-bold uppercase tracking-wider bg-white/20 text-white py-1 px-2 rounded-full self-start">${item.classification_result || 'N/A'}</span>
-                    <h2 class="text-4xl font-bold mt-2">${item.specific_waste_name || 'Nama Sampah'}</h2>
-                    <p class="text-sm text-gray-300 mt-1">Waktu: ${new Date(item.timestamp).toLocaleString('id-ID', { dateStyle: 'full', timeStyle: 'short' })}</p>
-                    <div class="mt-6">
-                        <label class="font-semibold">Tingkat Akurasi</label>
-                        <div class="w-full bg-white/30 rounded-full h-2.5 mt-2">
-                            <div class="bg-white h-2.5 rounded-full" style="width: ${accuracy}%"></div>
-                        </div>
-                        <p class="text-right text-sm font-bold">${accuracy.toFixed(0)}%</p>
-                    </div>
-                    <div class="mt-4 flex-grow">
-                        <label class="font-semibold">Saran Penanganan</label>
-                        <p class="text-sm text-gray-200 mt-2">${item.handling_suggestion || 'Tidak ada saran penanganan.'}</p>
-                    </div>
-                    <button id="modal-close-detail" class="mt-6 bg-white text-green-700 font-bold py-2 px-4 rounded-lg self-end hover:bg-gray-200">Tutup</button>
+                <button
+                  type="button"
+                  id="modal-close-detail-icon"
+                  aria-label="Tutup detail"
+                  class="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-md text-[#526159] hover:bg-[#DDE8DB] hover:text-[#202A25]"
+                >
+                  <i class="fas fa-times" aria-hidden="true"></i>
+                </button>
+              </div>
+              <p class="mt-1 break-all text-xs text-[#526159]">${safeName} · ${dateStr}</p>
+
+              <div class="mt-5 border-y border-[#D7DED5] py-4">
+                <div class="flex items-center justify-between text-sm">
+                  <span class="font-semibold text-[#202A25]">Estimasi confidence</span>
+                  <span class="font-bold tabular-nums text-[#244C3D]">${accuracy.toFixed(0)}%</span>
                 </div>
-            `;
-            detailWrapper.querySelector('#modal-close-detail').addEventListener('click', () => closeModal(viewModal));
-            openModal(viewModal);
+                <div class="mt-2 h-2.5 w-full overflow-hidden rounded-full bg-[#DDE8DB]">
+                  <div class="h-full rounded-full bg-[#244C3D]" style="width: ${accuracy.toFixed(0)}%;"></div>
+                </div>
+              </div>
+
+              <div class="mt-4 flex-1">
+                <p class="text-xs font-semibold uppercase tracking-wide text-[#526159]">Saran penanganan</p>
+                <p class="mt-1.5 text-sm leading-relaxed text-[#405047]">${safeSuggestion}</p>
+              </div>
+
+              <div class="mt-6 flex justify-end">
+                <button
+                  type="button"
+                  id="modal-close-detail"
+                  class="inline-flex min-h-11 items-center justify-center rounded-md bg-[#244C3D] px-5 py-2 text-sm font-semibold text-white hover:bg-[#163329]"
+                >
+                  Tutup
+                </button>
+              </div>
+            </div>`;
+
+          attachFallbackImageHandlers(detailWrapper);
+          detailWrapper.querySelector('#modal-close-detail')?.addEventListener('click', () => closeModal(viewModal));
+          detailWrapper.querySelector('#modal-close-detail-icon')?.addEventListener('click', () => closeModal(viewModal));
+          openModal(viewModal);
         }
-        document.getElementById('modal-cancel-delete').addEventListener('click', () => closeModal(deleteModal));
-        document.addEventListener('keydown', (event) => {
-            const activeModal = !deleteModal.classList.contains('hidden') ? deleteModal : !viewModal.classList.contains('hidden') ? viewModal : null;
-            if (!activeModal) return;
-            if (event.key === 'Escape') {
-                closeModal(activeModal);
-                return;
-            }
-            if (event.key === 'Tab') {
-                const focusable = [...activeModal.querySelectorAll('button:not([disabled]), a[href], input:not([disabled])')];
-                if (!focusable.length) return;
-                const first = focusable[0];
-                const last = focusable[focusable.length - 1];
-                if (event.shiftKey && document.activeElement === first) {
-                    event.preventDefault();
-                    last.focus();
-                } else if (!event.shiftKey && document.activeElement === last) {
-                    event.preventDefault();
-                    first.focus();
-                }
-            }
+
+        document.getElementById('modal-cancel-delete')?.addEventListener('click', () => closeModal(deleteModal));
+        viewModal?.addEventListener('click', (e) => {
+          if (e.target === viewModal) closeModal(viewModal);
         });
-        
-        async function handleDelete() {
-            if (!historyIdToAction) return;
-            try {
-                const response = await fetch(`${API_BASE_URL}/api/history/${historyIdToAction}`, {
-                    method: 'DELETE',
-                    headers: { 'Authorization': `Bearer ${localStorage.getItem('authToken')}` }
-                });
-                if (!response.ok) throw new Error('Gagal menghapus riwayat.');
-                fetchData();
-            } catch (error) { console.error("Error deleting history:", error); } 
-            finally { 
-                closeModal(deleteModal); 
+        deleteModal?.addEventListener('click', (e) => {
+          if (e.target === deleteModal) closeModal(deleteModal);
+        });
+
+        document.addEventListener('keydown', (event) => {
+          const activeModal = !deleteModal.classList.contains('hidden')
+            ? deleteModal
+            : !viewModal.classList.contains('hidden')
+              ? viewModal
+              : null;
+          if (!activeModal) return;
+          if (event.key === 'Escape') {
+            closeModal(activeModal);
+            return;
+          }
+          if (event.key === 'Tab') {
+            const focusable = [...activeModal.querySelectorAll('button:not([disabled]), a[href], input:not([disabled])')];
+            if (!focusable.length) return;
+            const first = focusable[0];
+            const last = focusable[focusable.length - 1];
+            if (event.shiftKey && document.activeElement === first) {
+              event.preventDefault();
+              last.focus();
+            } else if (!event.shiftKey && document.activeElement === last) {
+              event.preventDefault();
+              first.focus();
             }
-        }
-        document.getElementById('modal-confirm-delete').addEventListener('click', handleDelete);
-        
-        const historyContainer = document.getElementById('all-history-items-container');
-        if (historyContainer) {
-            historyContainer.addEventListener('click', ( event ) => {
-                const deleteButton =  event .target.closest('.delete-button');
-                const viewButton =  event .target.closest('.view-button');
-                if (deleteButton) {
-                    historyIdToAction = deleteButton.dataset.historyId;
-                    openModal(deleteModal);
-                }
-                if (viewButton) {
-                    openViewModal(viewButton.dataset.historyId);
-                }
+          }
+        });
+
+        async function handleDelete() {
+          if (!historyIdToAction) return;
+          try {
+            const response = await fetch(`${API_BASE_URL}/api/history/${historyIdToAction}`, {
+              method: 'DELETE',
+              headers: { Authorization: `Bearer ${localStorage.getItem('authToken')}` },
             });
+            if (!response.ok) throw new Error('Gagal menghapus riwayat.');
+            fetchData();
+          } catch (error) {
+            console.error('Error deleting history:', error);
+          } finally {
+            closeModal(deleteModal);
+          }
         }
-         // --- UNGGAH FOTO & GANTI PASSWORD ---
+        document.getElementById('modal-confirm-delete')?.addEventListener('click', handleDelete);
+
+        const historyContainer = document.getElementById('all-history-items-container');
+        historyContainer?.addEventListener('click', (event) => {
+          const deleteButton = event.target.closest('.delete-button');
+          const viewButton = event.target.closest('.view-button');
+          if (deleteButton) {
+            historyIdToAction = deleteButton.dataset.historyId;
+            openModal(deleteModal);
+          }
+          if (viewButton) {
+            openViewModal(viewButton.dataset.historyId);
+          }
+        });
+
+        // --- Unggah Foto & Ganti Kata Sandi ---
         const avatarUploadInput = document.getElementById('avatar-upload');
         const avatarUploadTrigger = document.getElementById('avatar-upload-trigger');
         const avatarUploadMessage = document.getElementById('avatar-upload-message');
         avatarUploadTrigger?.addEventListener('click', () => avatarUploadInput.click());
-        avatarUploadInput.addEventListener('change', async ( event ) => {
-            const file =  event .target.files[0];
-            if (!file) return;
-            const formData = new FormData();
-            formData.append('avatar', file);
-            avatarUploadMessage.textContent = 'Mengunggah...';
-            avatarUploadMessage.className = 'text-xs text-center mb-4 text-gray-500';
+        avatarUploadInput?.addEventListener('change', async (event) => {
+          const file = event.target.files[0];
+          if (!file) return;
+          const formData = new FormData();
+          formData.append('avatar', file);
+          avatarUploadMessage.textContent = 'Mengunggah...';
+          avatarUploadMessage.className = 'mt-2 min-h-5 text-center text-xs font-medium text-[#526159]';
+          try {
+            const response = await fetch(`${API_BASE_URL}/api/user/avatar`, {
+              method: 'POST',
+              headers: { Authorization: `Bearer ${localStorage.getItem('authToken')}` },
+              body: formData,
+            });
+            const result = await response.json();
+            if (!response.ok) throw new Error(result.error || 'Gagal mengunggah foto.');
+            const storedRelativeOrAbs = result.avatarUrl;
+            const newAvatarUrl = /^https?:\/\//i.test(storedRelativeOrAbs)
+              ? storedRelativeOrAbs
+              : API_BASE_URL + storedRelativeOrAbs;
+
             try {
-                const response = await fetch(`${API_BASE_URL}/api/user/avatar`, {
-                    method: 'POST',
-                    headers: { 'Authorization': `Bearer ${localStorage.getItem('authToken')}` },
-                    body: formData
-                });
-                const result = await response.json();
-                if (!response.ok) throw new Error(result.error || 'Gagal mengunggah foto.');
-                const newAvatarUrl = API_BASE_URL + result.avatarUrl;
-                document.getElementById('profile-avatar').src = newAvatarUrl;
-                document.getElementById('navbar-user-avatar').src = newAvatarUrl;
-                localStorage.setItem('userAvatar', newAvatarUrl); 
-                
-                avatarUploadMessage.textContent = 'Foto profil berhasil diperbarui!';
-                avatarUploadMessage.className = 'text-xs text-center mb-4 text-green-600';
-            } catch (error) {
-                console.error('Upload avatar error:', error);
-                avatarUploadMessage.textContent = error.message;
-                avatarUploadMessage.className = 'text-xs text-center mb-4 text-red-600';
+              const currentUserObj = JSON.parse(localStorage.getItem('currentUser') || '{}');
+              currentUserObj.avatarUrl = storedRelativeOrAbs;
+              localStorage.setItem('currentUser', JSON.stringify(currentUserObj));
+            } catch (e) {
+              console.error('Failed to update currentUser.avatarUrl:', e);
             }
+            localStorage.setItem('userAvatar', newAvatarUrl);
+            updateUserUI();
+
+            avatarUploadMessage.textContent = 'Foto profil berhasil diperbarui!';
+            avatarUploadMessage.className = 'mt-2 min-h-5 text-center text-xs font-medium text-[#244C3D]';
+          } catch (error) {
+            console.error('Upload avatar error:', error);
+            avatarUploadMessage.textContent = error.message;
+            avatarUploadMessage.className = 'mt-2 min-h-5 text-center text-xs font-medium text-[#A12626]';
+          }
         });
+
         const passwordForm = document.getElementById('changePasswordForm');
         const passwordMessage = document.getElementById('password-change-message');
-        passwordForm.addEventListener('submit', async ( e ) => {
-             e .preventDefault();
-            const oldPassword = document.getElementById('old-password').value;
-            const newPassword = document.getElementById('new-password').value;
-            const confirmPassword = document.getElementById('confirm-password').value;
-            if (newPassword !== confirmPassword) {
-                passwordMessage.textContent = 'Konfirmasi kata sandi baru tidak cocok.';
-                passwordMessage.className = 'text-sm text-red-600';
-                return;
-            }
-            passwordMessage.textContent = 'Menyimpan...';
-            passwordMessage.className = 'text-sm text-gray-500';
-            try {
-                const response = await fetch(`${API_BASE_URL}/api/user/change-password`, {
-                    method: 'POST',
-                    headers: {
-                        'Content-Type': 'application/json',
-                        'Authorization': `Bearer ${localStorage.getItem('authToken')}`
-                    },
-                    body: JSON.stringify({ old_password: oldPassword, new_password: newPassword })
-                });
-                const result = await response.json();
-                if (!response.ok) throw new Error(result.error || 'Gagal mengubah kata sandi.');
-                passwordMessage.textContent = 'Kata sandi berhasil diubah!';
-                passwordMessage.className = 'text-sm text-green-600';
-                passwordForm.reset();
-            } catch (error) {
-                console.error('Password change error:', error);
-                passwordMessage.textContent = error.message;
-                passwordMessage.className = 'text-sm text-red-600';
-            }
-        });
-         // --- Render Chart ---
-        function renderPieChart( canvasId ,  categoryCounts ) {
-           const ctx = document.getElementById( canvasId )?.getContext('2d');
-            if (!ctx) return;
-            if (window.charts[ canvasId ]) window.charts[ canvasId ].destroy();
-            const data = {
-                labels: ['Organik', 'Anorganik', 'Residu'],
-                datasets: [{
-                    data: [ categoryCounts .ORGANIK || 0,  categoryCounts .ANORGANIK || 0,  categoryCounts .RESIDU || 0],
-                    backgroundColor: ['#F97316', '#3B82F6', '#6B7280'],
-                    borderColor: '#FFFFFF', 
-                    borderWidth: 4,
-                    hoverOffset: 8
-                }]
-            };
-            window.charts[ canvasId ] = new Chart(ctx, {
-                type: 'doughnut', 
-                data: data, 
-                options: { 
-                    responsive: true, 
-                    maintainAspectRatio: false, 
-                    cutout: '70%',
-                    plugins: { 
-                        legend: { 
-                            position: 'top', 
-                            labels: { padding: 20, font: { size: 14, family: 'Poppins' } }
-                        } 
-                    } 
-                }
+        passwordForm?.addEventListener('submit', async (e) => {
+          e.preventDefault();
+          const oldPassword = document.getElementById('old-password').value;
+          const newPassword = document.getElementById('new-password').value;
+          const confirmPassword = document.getElementById('confirm-password').value;
+          if (newPassword !== confirmPassword) {
+            passwordMessage.textContent = 'Konfirmasi kata sandi baru tidak cocok.';
+            passwordMessage.className = 'min-h-6 text-sm font-medium text-[#A12626]';
+            return;
+          }
+          passwordMessage.textContent = 'Menyimpan...';
+          passwordMessage.className = 'min-h-6 text-sm font-medium text-[#526159]';
+          try {
+            const response = await fetch(`${API_BASE_URL}/api/user/change-password`, {
+              method: 'POST',
+              headers: {
+                'Content-Type': 'application/json',
+                Authorization: `Bearer ${localStorage.getItem('authToken')}`,
+              },
+              body: JSON.stringify({ old_password: oldPassword, new_password: newPassword }),
             });
+            const result = await response.json();
+            if (!response.ok) throw new Error(result.error || 'Gagal mengubah kata sandi.');
+            passwordMessage.textContent = 'Kata sandi berhasil diubah!';
+            passwordMessage.className = 'min-h-6 text-sm font-medium text-[#244C3D]';
+            passwordForm.reset();
+          } catch (error) {
+            console.error('Password change error:', error);
+            passwordMessage.textContent = error.message;
+            passwordMessage.className = 'min-h-6 text-sm font-medium text-[#A12626]';
+          }
+        });
+
+        // --- Render Chart (Palette-Aligned) ---
+        function renderPieChart(canvasId, categoryCounts) {
+          const ctx = document.getElementById(canvasId)?.getContext('2d');
+          if (!ctx || typeof Chart === 'undefined') return;
+          if (window.charts[canvasId]) window.charts[canvasId].destroy();
+          const data = {
+            labels: ['Organik', 'Anorganik', 'Residu'],
+            datasets: [
+              {
+                data: [
+                  categoryCounts.ORGANIK || 0,
+                  categoryCounts.ANORGANIK || 0,
+                  categoryCounts.RESIDU || 0,
+                ],
+                backgroundColor: ['#C25E1A', '#244C3D', '#64748B'],
+                borderColor: '#FFFFFF',
+                borderWidth: 3,
+                hoverOffset: 6,
+              },
+            ],
+          };
+          window.charts[canvasId] = new Chart(ctx, {
+            type: 'doughnut',
+            data,
+            options: {
+              responsive: true,
+              maintainAspectRatio: false,
+              cutout: '68%',
+              plugins: {
+                legend: {
+                  position: 'bottom',
+                  labels: { padding: 18, color: '#202A25', font: { size: 13 } },
+                },
+              },
+            },
+          });
         }
-        
-         // --- Inisialisasi ---
+
+        // --- Inisialisasi ---
         function initializeApp() {
-            const authToken = localStorage.getItem('authToken');
-            const currentUser = localStorage.getItem('currentUser');
-            if (!authToken || !currentUser) {
-                window.location.href = './login.html';
-                return;
-            }
-            switchPage('page-dashboard');
-            fetchData();
+          const authToken = localStorage.getItem('authToken');
+          const currentUser = localStorage.getItem('currentUser');
+          if (!authToken || !currentUser) {
+            window.location.href = './login.html';
+            return;
+          }
+          updateUserUI();
+          const initialPageId = getPageIdFromHash();
+          switchPage(initialPageId, { updateHash: false });
+          fetchData();
         }
         initializeApp();
-    });
+      });
     </script>
-</body>
+  </body>
 </html>

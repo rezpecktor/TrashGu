@@ -4,171 +4,657 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>TrashGu - Beranda</title>
-    <style>
-      #scrollToTopBtn { transition: opacity 0.3s ease-in-out, visibility 0.3s ease-in-out; }
-      .profile-dropdown { position: absolute; right: 0; top: 100%; margin-top: 0.5rem; z-index: 50; }
-    </style>
   </head>
-  <body class="trashgu-ui font-sans text-[#202A25]">
-    <header class="sticky top-0 z-40 border-b border-[#D7DED5] bg-[#F6F5EF]/95 backdrop-blur-sm">
-      <div class="mx-auto flex max-w-7xl items-center justify-between px-4 py-3 sm:px-6 lg:px-8">
-        <a href="./index.html" class="inline-flex min-h-11 items-center rounded-md" aria-label="Beranda TrashGu">
+  <body class="trashgu-ui home-page font-sans text-[#202A25] antialiased">
+    <a
+      href="#main-content"
+      class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:inline-flex focus:min-h-11 focus:items-center focus:rounded-lg focus:bg-[#1B3B2F] focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-white"
+    >
+      Lewati ke konten utama
+    </a>
+
+    <header class="trashgu-site-header">
+      <div class="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-2.5 sm:px-6 lg:px-8">
+        <a
+          href="./index.html"
+          class="inline-flex min-h-11 min-w-11 shrink-0 items-center rounded-md py-1"
+          aria-label="Beranda TrashGu"
+        >
           <img src="./assets/images/logo.png" alt="TrashGu" width="160" height="53" class="h-9 w-auto" />
         </a>
 
-        <nav class="hidden flex-1 justify-center gap-5 text-sm font-semibold md:flex lg:gap-7" aria-label="Navigasi utama">
-          <a href="./index.html" id="nav-beranda" class="text-[#405047] hover:text-[#244C3D]">Beranda</a>
-          <a href="#tentang" class="text-[#405047] hover:text-[#244C3D]">Tentang</a>
-          <a href="#fitur" class="text-[#405047] hover:text-[#244C3D]">Fitur</a>
-          <a href="./klasifikasi.html" id="nav-klasifikasi" class="text-[#405047] hover:text-[#244C3D]">Klasifikasi</a>
-          <a href="#artikel" class="text-[#405047] hover:text-[#244C3D]">Artikel</a>
-          <a href="./tim-teknologi.html" id="nav-tim-teknologi" class="text-[#405047] hover:text-[#244C3D]">Tim &amp; Teknologi</a>
+        <nav
+          class="hidden flex-1 items-center justify-center gap-5 text-sm lg:flex lg:gap-7"
+          aria-label="Navigasi utama"
+        >
+          <a href="./index.html" id="nav-beranda" data-nav-key="beranda" class="trashgu-nav-link">Beranda</a>
+          <a href="./index.html#tentang" data-nav-key="tentang" class="trashgu-nav-link">Tentang</a>
+          <a href="./index.html#fitur" data-nav-key="fitur" class="trashgu-nav-link">Fitur</a>
+          <a href="./klasifikasi.html" id="nav-klasifikasi" data-nav-key="klasifikasi" class="trashgu-nav-link">Klasifikasi</a>
+          <a href="./index.html#artikel" data-nav-key="artikel" class="trashgu-nav-link">Artikel</a>
+          <a href="./tim-teknologi.html" id="nav-tim-teknologi" data-nav-key="tim-teknologi" class="trashgu-nav-link">Tim &amp; Teknologi</a>
         </nav>
 
-        <div class="flex items-center">
+        <div class="flex items-center gap-2">
           <div id="nav-auth-guest" class="flex items-center gap-2 text-sm">
-            <a href="./registrasi.html" id="nav-daftar-button" class="inline-flex min-h-11 items-center px-2 font-semibold text-[#244C3D] underline underline-offset-4">Daftar</a>
-            <a href="./login.html" id="nav-masuk-button" class="inline-flex min-h-11 items-center rounded-lg bg-[#244C3D] px-4 font-semibold text-white hover:bg-[#18392D]">Masuk</a>
+            <a
+              href="./registrasi.html"
+              id="nav-daftar-button"
+              class="hidden min-h-11 items-center rounded-md px-3 font-semibold text-[#244C3D] underline decoration-1 underline-offset-4 hover:text-[#163329] sm:inline-flex"
+            >
+              Daftar
+            </a>
+            <a
+              href="./login.html"
+              id="nav-masuk-button"
+              class="trashgu-cta-button inline-flex min-h-11 items-center rounded-lg bg-[#244C3D] px-4 font-semibold text-white hover:bg-[#163329]"
+            >
+              Masuk
+            </a>
           </div>
-          <div id="nav-auth-user" class="relative hidden">
-            <button id="user-profile-button" type="button" class="flex min-h-11 items-center rounded-lg px-2 text-sm hover:bg-[#DDE8DB]" aria-expanded="false" aria-controls="user-profile-dropdown">
+
+          <div id="nav-auth-user" class="trashgu-profile-control hidden">
+            <button
+              id="user-profile-button"
+              type="button"
+              class="trashgu-profile-trigger"
+              aria-expanded="false"
+              aria-controls="user-profile-dropdown"
+            >
               <span class="sr-only">Buka menu pengguna</span>
-              <img class="h-8 w-8 rounded-full object-cover" src="https://placehold.co/40x40/A0AEC0/FFFFFF?text=U" alt="Avatar pengguna" width="40" height="40" id="navbar-user-avatar" />
-              <span id="navbar-user-name-short" class="ml-2 hidden font-semibold text-[#202A25] sm:inline-block">User</span>
-              <svg class="ml-1 hidden h-4 w-4 text-[#526159] sm:inline-block" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z" clip-rule="evenodd" /></svg>
+              <img
+                class="hidden h-8 w-8 rounded-full object-cover"
+                alt="Avatar pengguna"
+                width="32"
+                height="32"
+                id="navbar-user-avatar"
+              />
+              <span
+                id="navbar-user-avatar-fallback"
+                class="trashgu-avatar-fallback h-8 w-8 text-xs"
+                aria-hidden="true"
+              >
+                U
+              </span>
+              <span id="navbar-user-name-short" class="hidden font-semibold text-[#202A25] sm:inline-block">User</span>
+              <svg
+                class="hidden h-4 w-4 text-[#405047] sm:inline-block"
+                xmlns="http://www.w3.org/2000/svg"
+                viewBox="0 0 20 20"
+                fill="currentColor"
+                aria-hidden="true"
+              >
+                <path
+                  fill-rule="evenodd"
+                  d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z"
+                  clip-rule="evenodd"
+                />
+              </svg>
             </button>
-            <div id="user-profile-dropdown" class="profile-dropdown trashgu-panel hidden w-52 rounded-lg p-1 shadow-lg">
-              <a href="./dashboard.html" class="block min-h-11 rounded-md px-4 py-3 text-sm text-[#202A25] hover:bg-[#DDE8DB]">Dashboard</a>
-              <a href="./dashboard.html" id="nav-profile-link" class="block min-h-11 rounded-md px-4 py-3 text-sm text-[#202A25] hover:bg-[#DDE8DB]">Profil akun</a>
-              <button id="navbar-logout-button" type="button" class="block min-h-11 w-full rounded-md px-4 py-3 text-left text-sm font-semibold text-[#8B2923] hover:bg-[#FFF3F1]">Keluar</button>
+            <div
+              id="user-profile-dropdown"
+              class="trashgu-profile-dropdown hidden"
+            >
+              <a
+                href="./dashboard.html"
+                class="flex min-h-11 items-center rounded-lg px-3.5 py-2.5 text-sm font-medium text-[#202A25] hover:bg-[#DDE8DB]"
+              >
+                Dashboard
+              </a>
+              <a
+                href="./dashboard.html#pengaturan"
+                id="nav-profile-link"
+                class="flex min-h-11 items-center rounded-lg px-3.5 py-2.5 text-sm font-medium text-[#202A25] hover:bg-[#DDE8DB]"
+              >
+                Profil akun
+              </a>
+              <button
+                id="navbar-logout-button"
+                type="button"
+                class="flex min-h-11 w-full items-center rounded-lg px-3.5 py-2.5 text-left text-sm font-semibold text-[#8B2923] hover:bg-[#FFF3F1]"
+              >
+                Keluar
+              </button>
             </div>
           </div>
-        </div>
 
-        <button id="mobile-menu-button" type="button" class="ml-3 inline-flex h-11 w-11 items-center justify-center rounded-lg text-[#244C3D] md:hidden" aria-label="Buka navigasi" aria-expanded="false" aria-controls="mobile-menu">
-          <svg class="h-6 w-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"></path></svg>
-        </button>
+          <button
+            id="mobile-menu-button"
+            type="button"
+            class="inline-flex min-h-11 items-center gap-1.5 rounded-lg border border-[#244C3D]/30 bg-white px-3 text-sm font-semibold text-[#244C3D] hover:bg-[#DDE8DB] lg:hidden"
+            aria-label="Buka navigasi"
+            aria-expanded="false"
+            aria-controls="mobile-menu"
+          >
+            <svg class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h12"></path>
+            </svg>
+            <span>Menu</span>
+          </button>
+        </div>
       </div>
 
-      <div id="mobile-menu" class="hidden border-t border-[#D7DED5] bg-[#F6F5EF] px-4 py-4 md:hidden">
+      <div id="mobile-menu" class="hidden border-t border-[#244C3D]/20 bg-[#F6F5EF] px-4 py-4 shadow-md lg:hidden">
         <nav class="grid gap-1" aria-label="Navigasi mobile">
-          <a href="./index.html" class="mobile-nav-beranda min-h-11 rounded-md px-3 py-3 font-semibold text-[#244C3D] hover:bg-[#DDE8DB]">Beranda</a>
-          <a href="#tentang" class="min-h-11 rounded-md px-3 py-3 font-semibold text-[#244C3D] hover:bg-[#DDE8DB]">Tentang</a>
-          <a href="#fitur" class="min-h-11 rounded-md px-3 py-3 font-semibold text-[#244C3D] hover:bg-[#DDE8DB]">Fitur</a>
-          <a href="./klasifikasi.html" class="mobile-nav-klasifikasi min-h-11 rounded-md px-3 py-3 font-semibold text-[#244C3D] hover:bg-[#DDE8DB]">Klasifikasi</a>
-          <a href="#artikel" class="min-h-11 rounded-md px-3 py-3 font-semibold text-[#244C3D] hover:bg-[#DDE8DB]">Artikel</a>
-          <a href="./tim-teknologi.html" class="mobile-nav-tim-teknologi min-h-11 rounded-md px-3 py-3 font-semibold text-[#244C3D] hover:bg-[#DDE8DB]">Tim &amp; Teknologi</a>
+          <a
+            href="./index.html"
+            data-nav-key="beranda"
+            class="trashgu-mobile-nav-link mobile-nav-beranda flex min-h-11 items-center rounded-lg px-3 py-2.5 font-semibold text-[#202A25] hover:bg-[#DDE8DB]"
+          >
+            Beranda
+          </a>
+          <a
+            href="./index.html#tentang"
+            data-nav-key="tentang"
+            class="trashgu-mobile-nav-link flex min-h-11 items-center rounded-lg px-3 py-2.5 font-semibold text-[#202A25] hover:bg-[#DDE8DB]"
+          >
+            Tentang
+          </a>
+          <a
+            href="./index.html#fitur"
+            data-nav-key="fitur"
+            class="trashgu-mobile-nav-link flex min-h-11 items-center rounded-lg px-3 py-2.5 font-semibold text-[#202A25] hover:bg-[#DDE8DB]"
+          >
+            Fitur
+          </a>
+          <a
+            href="./klasifikasi.html"
+            data-nav-key="klasifikasi"
+            class="trashgu-mobile-nav-link mobile-nav-klasifikasi flex min-h-11 items-center rounded-lg px-3 py-2.5 font-semibold text-[#202A25] hover:bg-[#DDE8DB]"
+          >
+            Klasifikasi
+          </a>
+          <a
+            href="./index.html#artikel"
+            data-nav-key="artikel"
+            class="trashgu-mobile-nav-link flex min-h-11 items-center rounded-lg px-3 py-2.5 font-semibold text-[#202A25] hover:bg-[#DDE8DB]"
+          >
+            Artikel
+          </a>
+          <a
+            href="./tim-teknologi.html"
+            data-nav-key="tim-teknologi"
+            class="trashgu-mobile-nav-link mobile-nav-tim-teknologi flex min-h-11 items-center rounded-lg px-3 py-2.5 font-semibold text-[#202A25] hover:bg-[#DDE8DB]"
+          >
+            Tim &amp; Teknologi
+          </a>
         </nav>
-        <div id="mobile-nav-auth-guest" class="mt-3 grid gap-2 border-t border-[#D7DED5] pt-4">
-          <a href="./registrasi.html" class="flex min-h-11 items-center justify-center rounded-lg border border-[#AAB7AC] font-semibold text-[#244C3D]">Daftar</a>
-          <a href="./login.html" class="flex min-h-11 items-center justify-center rounded-lg bg-[#244C3D] font-semibold text-white">Masuk</a>
+
+        <div id="mobile-nav-auth-guest" class="mt-4 grid grid-cols-2 gap-2 border-t border-[#D7DED5] pt-4">
+          <a
+            href="./registrasi.html"
+            class="flex min-h-11 items-center justify-center rounded-lg border border-[#244C3D] font-semibold text-[#244C3D] hover:bg-[#DDE8DB]"
+          >
+            Daftar
+          </a>
+          <a
+            href="./login.html"
+            class="flex min-h-11 items-center justify-center rounded-lg bg-[#244C3D] font-semibold text-white hover:bg-[#163329]"
+          >
+            Masuk
+          </a>
         </div>
-        <div id="mobile-nav-auth-user" class="mt-3 hidden grid gap-2 border-t border-[#D7DED5] pt-4">
-          <span class="px-2 py-2 text-sm text-[#526159]">Halo, <strong id="mobile-navbar-user-name">User</strong></span>
-          <a href="./dashboard.html" class="flex min-h-11 items-center justify-center rounded-lg border border-[#AAB7AC] font-semibold text-[#244C3D]">Dashboard</a>
-          <a href="./dashboard.html" id="mobile-nav-profile-link" class="flex min-h-11 items-center justify-center rounded-lg border border-[#AAB7AC] font-semibold text-[#244C3D]">Profil akun</a>
-          <button id="mobile-navbar-logout-button" type="button" class="min-h-11 rounded-lg border border-[#D7A9A3] font-semibold text-[#8B2923]">Keluar</button>
+
+        <div id="mobile-nav-auth-user" class="mt-4 hidden grid gap-2 border-t border-[#D7DED5] pt-4">
+          <span class="px-2 py-1 text-sm text-[#405047]">
+            Halo, <strong id="mobile-navbar-user-name" class="text-[#202A25]">User</strong>
+          </span>
+          <a
+            href="./dashboard.html"
+            class="flex min-h-11 items-center justify-center rounded-lg border border-[#244C3D]/40 font-semibold text-[#244C3D] hover:bg-[#DDE8DB]"
+          >
+            Dashboard
+          </a>
+          <a
+            href="./dashboard.html#pengaturan"
+            id="mobile-nav-profile-link"
+            class="flex min-h-11 items-center justify-center rounded-lg border border-[#244C3D]/40 font-semibold text-[#244C3D] hover:bg-[#DDE8DB]"
+          >
+            Profil akun
+          </a>
+          <button
+            id="mobile-navbar-logout-button"
+            type="button"
+            class="min-h-11 rounded-lg border border-[#8B2923]/50 font-semibold text-[#8B2923] hover:bg-[#FFF3F1]"
+          >
+            Keluar
+          </button>
         </div>
       </div>
     </header>
 
-    <main>
-      <section class="overflow-hidden bg-[#F6F5EF] py-12 sm:py-16 lg:py-20" aria-labelledby="hero-title">
-        <div class="mx-auto grid max-w-7xl items-center gap-10 px-4 sm:px-6 lg:grid-cols-[1.05fr_0.95fr] lg:px-8">
-          <div>
-            <p class="mb-4 text-sm font-semibold tracking-wide text-[#244C3D]">Pemilahan dimulai dari mengenali</p>
-            <h1 id="hero-title" class="max-w-3xl text-4xl font-bold leading-[1.08] text-[#202A25] sm:text-5xl lg:text-6xl">Kenali sampah, lalu tentukan langkah berikutnya.</h1>
-            <p class="mt-6 max-w-xl text-base leading-relaxed text-[#526159] sm:text-lg">TrashGu membantu memperkirakan kategori sampah dari gambar dan memberi informasi awal untuk pemilahan yang lebih terarah.</p>
-            <div class="mt-8 flex flex-col gap-3 sm:flex-row">
-              <a href="./klasifikasi.html" class="inline-flex min-h-12 items-center justify-center rounded-lg bg-[#244C3D] px-6 py-3 font-bold text-white hover:bg-[#18392D]">Klasifikasikan gambar</a>
-              <a href="#cara-penggunaan" class="inline-flex min-h-12 items-center justify-center rounded-lg border border-[#AAB7AC] px-6 py-3 font-semibold text-[#244C3D] hover:bg-[#DDE8DB]">Lihat cara kerja</a>
+    <main id="main-content">
+      <!-- 1. HERO: Editorial Masthead Poster + Deep Forest Framed Visual Stage -->
+      <section class="overflow-x-clip bg-[#F6F5EF] pb-14 pt-6 sm:pb-20 sm:pt-10 lg:pb-28 lg:pt-12" aria-labelledby="hero-title">
+        <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-[#202A25]/20 pb-3 text-xs font-semibold tracking-wide text-[#405047] sm:text-sm">
+            <span>TrashGu · Klasifikasi Citra Sampah</span>
+            <span>Organik · Anorganik · Residu</span>
+          </div>
+
+          <div class="mt-6 sm:mt-8 lg:mt-10">
+            <h1 id="hero-title" class="home-display max-w-5xl font-bold text-[#202A25]">
+              Kenali sampah, tentukan
+              <span class="text-[#244C3D]">langkah berikutnya.</span>
+            </h1>
+          </div>
+
+          <div class="mt-7 grid items-start gap-10 lg:mt-10 lg:grid-cols-12 lg:gap-12">
+            <div class="flex flex-col justify-between lg:col-span-5 lg:pt-2">
+              <p class="max-w-lg text-base leading-relaxed text-[#405047] sm:text-lg sm:leading-relaxed">
+                TrashGu membantu memperkirakan kategori sampah dari satu gambar dan menyajikan informasi awal agar pemilahan dari rumah lebih terarah.
+              </p>
+
+              <div class="mt-7 flex flex-col gap-3 sm:flex-row sm:items-center">
+                <a
+                  href="./klasifikasi.html"
+                  class="home-cta-primary inline-flex min-h-12 items-center justify-center rounded-lg bg-[#244C3D] px-6 py-3.5 text-base font-bold text-white hover:bg-[#163329]"
+                >
+                  Klasifikasikan gambar
+                </a>
+                <a
+                  href="#cara-penggunaan"
+                  class="inline-flex min-h-12 items-center justify-center rounded-lg border-2 border-[#244C3D] bg-transparent px-6 py-3.5 text-base font-semibold text-[#244C3D] transition-colors hover:bg-[#DDE8DB]"
+                >
+                  Lihat cara kerja
+                </a>
+              </div>
+
+              <div class="mt-8 border-t border-[#202A25]/15 pt-5 text-sm leading-relaxed text-[#405047]">
+                <p>
+                  <strong class="font-semibold text-[#202A25]">Catatan prediksi:</strong>
+                  Hasil klasifikasi berupa perkiraan kategori dan estimasi confidence dari citra yang diunggah, bukan jaminan identifikasi sempurna.
+                </p>
+              </div>
+            </div>
+
+            <div class="lg:col-span-7">
+              <figure class="home-hero-stage relative rounded-2xl p-5 sm:p-7 lg:p-8">
+                <div class="flex items-center justify-between border-b border-white/15 pb-3 text-xs font-semibold tracking-wide text-[#DDE8DB]">
+                  <span>Pemilahan dimulai dari mengenali</span>
+                  <span>Sort Better, Live Cleaner.</span>
+                </div>
+                <div class="mt-5 flex items-center justify-center sm:mt-6">
+                  <img
+                    src="./assets/images/hero-illustration.png"
+                    alt="Ilustrasi pemilahan sampah bersama TrashGu"
+                    width="638"
+                    height="573"
+                    fetchpriority="high"
+                    class="h-auto max-h-[380px] w-full max-w-md object-contain"
+                  />
+                </div>
+              </figure>
             </div>
           </div>
-          <div class="relative mx-auto w-full max-w-xl">
-            <div class="absolute -left-4 bottom-4 top-4 w-3 rounded-full bg-[#DDE8DB]" aria-hidden="true"></div>
-            <img src="./assets/images/hero-illustration.png" alt="Ilustrasi pemilahan sampah bersama TrashGu" width="638" height="573" fetchpriority="high" class="relative h-auto w-full" />
+        </div>
+      </section>
+
+      <!-- 2. TENTANG: Full-Bleed Deep Forest Editorial Manifesto (RHYTHM 3 Contrast Shift) -->
+      <section id="tentang" class="bg-[#1B3B2F] py-16 text-white sm:py-24 lg:py-28" aria-labelledby="about-title">
+        <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <div class="grid gap-10 lg:grid-cols-12 lg:gap-12" data-reveal>
+            <div class="flex flex-col justify-between lg:col-span-5">
+              <div>
+                <p class="text-sm font-semibold tracking-wide text-[#DDE8DB]">01 / Tentang TrashGu</p>
+                <p class="mt-5 border-l-4 border-[#DDE8DB] pl-5 text-3xl font-bold leading-tight text-white sm:text-4xl">
+                  Sort Better,<br />Live Cleaner.
+                </p>
+              </div>
+              <p class="mt-8 text-sm leading-relaxed text-[#DDE8DB]">
+                Dikembangkan oleh tim CC25-CF125 untuk membantu masyarakat mengenali jenis sampah dari gambar sebelum memilahnya.
+              </p>
+            </div>
+
+            <div class="border-t border-white/20 pt-8 lg:col-span-7 lg:border-l lg:border-t-0 lg:pl-12 lg:pt-0">
+              <h2 id="about-title" class="home-section-title font-bold text-white">
+                Teknologi sebagai bantuan untuk kebiasaan sehari-hari.
+              </h2>
+              <p class="mt-6 text-base leading-8 text-[#E8F0E7] sm:text-lg sm:leading-8">
+                TrashGu adalah platform digital yang membantu pengguna memperkirakan jenis sampah dari gambar. Sistem mengelompokkan gambar ke kategori yang tersedia, yaitu organik, anorganik, dan residu, lalu menyajikan informasi pendukung untuk membantu pemilahan dari sumbernya.
+              </p>
+              <div class="mt-8 grid gap-4 border-t border-white/20 pt-6 sm:grid-cols-3">
+                <div>
+                  <p class="text-sm font-bold text-[#DDE8DB]">Organik</p>
+                  <p class="mt-1 text-sm text-[#E8F0E7]">Bahan sisa hayati yang dapat diolah kembali menjadi kompos.</p>
+                </div>
+                <div>
+                  <p class="text-sm font-bold text-[#DDE8DB]">Anorganik</p>
+                  <p class="mt-1 text-sm text-[#E8F0E7]">Kardus, kaca, logam, kertas, dan plastik yang dipilah untuk daur ulang.</p>
+                </div>
+                <div>
+                  <p class="text-sm font-bold text-[#DDE8DB]">Residu</p>
+                  <p class="mt-1 text-sm text-[#E8F0E7]">Baterai, pakaian atau sepatu rusak, dan limbah lain yang perlu penanganan khusus.</p>
+                </div>
+              </div>
+            </div>
           </div>
         </div>
       </section>
 
-      <section id="tentang" class="border-y border-[#D7DED5] bg-white py-16 sm:py-20" aria-labelledby="about-title">
-        <div class="mx-auto grid max-w-6xl gap-8 px-4 sm:px-6 lg:grid-cols-[0.7fr_1.3fr] lg:px-8">
-          <div><p class="text-sm font-semibold text-[#244C3D]">Tentang TrashGu</p><h2 id="about-title" class="mt-3 text-3xl font-bold text-[#202A25] sm:text-4xl">Teknologi sebagai bantuan untuk kebiasaan sehari-hari.</h2></div>
-          <div class="text-base leading-8 text-[#405047]"><p>TrashGu adalah platform digital yang membantu pengguna memperkirakan jenis sampah dari gambar. Sistem mengelompokkan gambar ke kategori yang tersedia dan menyajikan informasi pendukung untuk membantu pemilahan dari sumbernya.</p><p class="mt-5 border-l-4 border-[#244C3D] pl-5 font-semibold text-[#244C3D]">Sort Better, Live Cleaner.</p></div>
-        </div>
-      </section>
-
-      <section id="fitur" class="bg-[#F6F5EF] py-16 sm:py-20" aria-labelledby="features-title">
+      <!-- 3. FITUR: Asymmetric Sticky Editorial Header + Ruled Ledger Rows (No Card Grid) -->
+      <section id="fitur" class="bg-[#F6F5EF] py-16 sm:py-24 lg:py-28" aria-labelledby="features-title">
         <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div class="max-w-2xl"><p class="text-sm font-semibold text-[#244C3D]">Fitur</p><h2 id="features-title" class="mt-3 text-3xl font-bold text-[#202A25] sm:text-4xl">Dibangun untuk membantu proses mengenali dan belajar.</h2></div>
-          <div class="mt-10 grid gap-x-10 gap-y-8 border-t border-[#D7DED5] pt-8 sm:grid-cols-2">
-            <article class="flex gap-4"><img src="./assets/images/ai.png" alt="" width="53" height="50" class="h-12 w-12 object-contain" /><div><h3 class="text-xl font-bold">Prediksi kategori</h3><p class="mt-2 leading-relaxed text-[#526159]">Unggah gambar dan sistem akan memperkirakan kategori sampah yang dikenali.</p></div></article>
-            <article class="flex gap-4"><img src="./assets/images/responsive.png" alt="" width="47" height="54" class="h-12 w-12 object-contain" /><div><h3 class="text-xl font-bold">Dapat digunakan lintas perangkat</h3><p class="mt-2 leading-relaxed text-[#526159]">Alur utama dirancang agar tetap mudah digunakan pada layar desktop maupun mobile.</p></div></article>
-            <article class="flex gap-4"><div class="flex h-12 w-12 flex-none items-center justify-center rounded-lg bg-[#DDE8DB] text-[#244C3D]" aria-hidden="true"><svg class="h-6 w-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 2m6-2a9 9 0 11-18 0z"></path></svg></div><div><h3 class="text-xl font-bold">Riwayat untuk pengguna</h3><p class="mt-2 leading-relaxed text-[#526159]">Pengguna yang masuk dapat meninjau kembali aktivitas klasifikasi pada dashboard.</p></div></article>
-            <article class="flex gap-4"><img src="./assets/images/lingkungan.png" alt="" width="48" height="58" class="h-12 w-12 object-contain" /><div><h3 class="text-xl font-bold">Informasi pemilahan</h3><p class="mt-2 leading-relaxed text-[#526159]">Hasil dilengkapi informasi awal untuk membantu memahami penanganan sampah.</p></div></article>
+          <div class="grid gap-10 lg:grid-cols-12 lg:gap-12">
+            <div class="lg:col-span-4 lg:sticky lg:top-24 lg:self-start" data-reveal>
+              <p class="text-sm font-semibold tracking-wide text-[#244C3D]">02 / Fitur Utama</p>
+              <h2 id="features-title" class="home-section-title mt-3 font-bold text-[#202A25]">
+                Dibangun untuk mengenali dan belajar.
+              </h2>
+              <p class="mt-4 text-base leading-relaxed text-[#405047]">
+                Empat kemampuan inti yang menjaga alur klasifikasi tetap sederhana, jelas, dan dapat digunakan langsung dari browser.
+              </p>
+            </div>
+
+            <div class="divide-y divide-[#202A25]/20 border-y border-[#202A25]/20 lg:col-span-8">
+              <article class="home-feature-row grid items-start gap-4 px-3 py-7 sm:grid-cols-[3rem_3.5rem_1fr] sm:gap-6 sm:px-4" data-reveal>
+                <span class="text-sm font-bold text-[#244C3D]">01</span>
+                <div class="flex h-14 w-14 items-center justify-center rounded-xl bg-[#DDE8DB] p-2.5">
+                  <img src="./assets/images/ai.png" alt="" width="53" height="50" class="h-9 w-9 object-contain" />
+                </div>
+                <div>
+                  <h3 class="text-xl font-bold text-[#202A25] sm:text-2xl">Prediksi kategori</h3>
+                  <p class="mt-2 max-w-xl text-base leading-relaxed text-[#405047]">
+                    Unggah gambar dan sistem akan memperkirakan kategori sampah yang dikenali beserta estimasi tingkat keyakinannya.
+                  </p>
+                </div>
+              </article>
+
+              <article class="home-feature-row grid items-start gap-4 px-3 py-7 sm:grid-cols-[3rem_3.5rem_1fr] sm:gap-6 sm:px-4" data-reveal>
+                <span class="text-sm font-bold text-[#244C3D]">02</span>
+                <div class="flex h-14 w-14 items-center justify-center rounded-xl bg-[#DDE8DB] p-2.5">
+                  <img src="./assets/images/responsive.png" alt="" width="47" height="54" class="h-9 w-9 object-contain" />
+                </div>
+                <div>
+                  <h3 class="text-xl font-bold text-[#202A25] sm:text-2xl">Dapat digunakan lintas perangkat</h3>
+                  <p class="mt-2 max-w-xl text-base leading-relaxed text-[#405047]">
+                    Alur utama dirancang agar tetap mudah digunakan pada layar desktop, tablet, maupun ponsel saat memotret sampah langsung.
+                  </p>
+                </div>
+              </article>
+
+              <article class="home-feature-row grid items-start gap-4 px-3 py-7 sm:grid-cols-[3rem_3.5rem_1fr] sm:gap-6 sm:px-4" data-reveal>
+                <span class="text-sm font-bold text-[#244C3D]">03</span>
+                <div class="flex h-14 w-14 items-center justify-center rounded-xl bg-[#DDE8DB] text-[#244C3D]" aria-hidden="true">
+                  <svg class="h-7 w-7" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 2m6-2a9 9 0 11-18 0z"></path>
+                  </svg>
+                </div>
+                <div>
+                  <h3 class="text-xl font-bold text-[#202A25] sm:text-2xl">Riwayat untuk pengguna</h3>
+                  <p class="mt-2 max-w-xl text-base leading-relaxed text-[#405047]">
+                    Pengguna yang masuk dapat meninjau kembali riwayat aktivitas klasifikasi dan ringkasan kategori pada dashboard pribadi.
+                  </p>
+                </div>
+              </article>
+
+              <article class="home-feature-row grid items-start gap-4 px-3 py-7 sm:grid-cols-[3rem_3.5rem_1fr] sm:gap-6 sm:px-4" data-reveal>
+                <span class="text-sm font-bold text-[#244C3D]">04</span>
+                <div class="flex h-14 w-14 items-center justify-center rounded-xl bg-[#DDE8DB] p-2.5">
+                  <img src="./assets/images/lingkungan.png" alt="" width="48" height="58" class="h-9 w-9 object-contain" />
+                </div>
+                <div>
+                  <h3 class="text-xl font-bold text-[#202A25] sm:text-2xl">Informasi pemilahan</h3>
+                  <p class="mt-2 max-w-xl text-base leading-relaxed text-[#405047]">
+                    Setiap hasil klasifikasi dilengkapi saran penanganan awal untuk membantu memahami cara memilah sampah secara tepat.
+                  </p>
+                </div>
+              </article>
+            </div>
           </div>
         </div>
       </section>
 
-      <section id="cara-penggunaan" class="bg-[#DDE8DB] py-16 sm:py-20" aria-labelledby="steps-title">
+      <!-- 4. CARA KERJA: Sage Canvas + Staggered Horizontal Editorial Strips (Breaks 3-Column Card Cliché) -->
+      <section id="cara-penggunaan" class="border-y border-[#244C3D]/15 bg-[#DDE8DB] py-16 sm:py-24 lg:py-28" aria-labelledby="steps-title">
         <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <p class="text-sm font-semibold text-[#244C3D]">Cara kerja</p><h2 id="steps-title" class="mt-3 max-w-2xl text-3xl font-bold text-[#202A25] sm:text-4xl">Tiga tahap dari gambar menuju informasi awal.</h2>
-          <ol class="mt-10 grid gap-6 lg:grid-cols-3">
-            <li class="trashgu-panel rounded-xl p-5"><span class="text-sm font-bold text-[#244C3D]">01</span><img src="./assets/images/langkah-1.png" alt="Memilih gambar sampah" width="250" height="175" loading="lazy" class="mt-4 h-40 w-full object-contain" /><h3 class="mt-4 text-xl font-bold">Pilih gambar</h3><p class="mt-2 leading-relaxed text-[#526159]">Ambil foto atau pilih gambar sampah dari perangkat.</p></li>
-            <li class="trashgu-panel rounded-xl p-5"><span class="text-sm font-bold text-[#244C3D]">02</span><img src="./assets/images/langkah-2.png" alt="Sistem menganalisis gambar" width="250" height="179" loading="lazy" class="mt-4 h-40 w-full object-contain" /><h3 class="mt-4 text-xl font-bold">Sistem memproses</h3><p class="mt-2 leading-relaxed text-[#526159]">Gambar diproses untuk menghasilkan prediksi berdasarkan kategori yang tersedia.</p></li>
-            <li class="trashgu-panel rounded-xl p-5"><span class="text-sm font-bold text-[#244C3D]">03</span><img src="./assets/images/langkah-3.png" alt="Membaca hasil prediksi" width="212" height="175" loading="lazy" class="mt-4 h-40 w-full object-contain" /><h3 class="mt-4 text-xl font-bold">Baca hasil</h3><p class="mt-2 leading-relaxed text-[#526159]">Lihat kategori, estimasi confidence, dan informasi penanganan. Hasil bukan jaminan identifikasi sempurna.</p></li>
+          <div class="flex flex-col justify-between gap-6 border-b border-[#244C3D]/25 pb-8 lg:flex-row lg:items-end" data-reveal>
+            <div class="max-w-2xl">
+              <p class="text-sm font-semibold tracking-wide text-[#244C3D]">03 / Cara Kerja</p>
+              <h2 id="steps-title" class="home-section-title mt-3 font-bold text-[#202A25]">
+                Tiga tahap dari gambar menuju informasi awal.
+              </h2>
+            </div>
+            <a
+              href="./klasifikasi.html"
+              class="home-cta-primary inline-flex min-h-12 w-fit items-center justify-center rounded-lg bg-[#244C3D] px-6 py-3 font-bold text-white hover:bg-[#163329]"
+            >
+              Mulai klasifikasi sekarang
+            </a>
+          </div>
+
+          <ol class="mt-10 space-y-6 lg:space-y-8">
+            <li
+              class="grid items-center gap-6 rounded-2xl border border-[#244C3D]/15 bg-[#F6F5EF] p-6 sm:p-8 lg:grid-cols-12 lg:gap-10"
+              data-reveal
+            >
+              <div class="lg:col-span-2">
+                <span class="home-step-numeral block font-bold text-[#244C3D]">01</span>
+              </div>
+              <div class="lg:col-span-6">
+                <h3 class="text-2xl font-bold text-[#202A25] sm:text-3xl">Pilih gambar</h3>
+                <p class="mt-3 max-w-lg text-base leading-relaxed text-[#405047]">
+                  Ambil foto menggunakan kamera perangkat atau pilih berkas gambar sampah yang sudah tersimpan di galeri Anda.
+                </p>
+              </div>
+              <div class="flex items-center justify-center rounded-xl bg-white p-4 lg:col-span-4">
+                <img
+                  src="./assets/images/langkah-1.png"
+                  alt="Memilih gambar sampah"
+                  width="250"
+                  height="175"
+                  loading="lazy"
+                  class="h-40 w-auto object-contain"
+                />
+              </div>
+            </li>
+
+            <li
+              class="grid items-center gap-6 rounded-2xl border border-[#244C3D]/15 bg-[#F6F5EF] p-6 sm:p-8 lg:grid-cols-12 lg:gap-10"
+              data-reveal
+            >
+              <div class="flex items-center justify-center rounded-xl bg-white p-4 lg:order-1 lg:col-span-4">
+                <img
+                  src="./assets/images/langkah-2.png"
+                  alt="Sistem menganalisis gambar"
+                  width="250"
+                  height="179"
+                  loading="lazy"
+                  class="h-40 w-auto object-contain"
+                />
+              </div>
+              <div class="lg:order-2 lg:col-span-2 lg:text-center">
+                <span class="home-step-numeral block font-bold text-[#244C3D]">02</span>
+              </div>
+              <div class="lg:order-3 lg:col-span-6">
+                <h3 class="text-2xl font-bold text-[#202A25] sm:text-3xl">Sistem memproses</h3>
+                <p class="mt-3 max-w-lg text-base leading-relaxed text-[#405047]">
+                  Gambar diproses oleh model klasifikasi untuk memperkirakan jenis sampah berdasarkan kategori yang tersedia.
+                </p>
+              </div>
+            </li>
+
+            <li
+              class="grid items-center gap-6 rounded-2xl border border-[#244C3D]/15 bg-[#F6F5EF] p-6 sm:p-8 lg:grid-cols-12 lg:gap-10"
+              data-reveal
+            >
+              <div class="lg:col-span-2">
+                <span class="home-step-numeral block font-bold text-[#244C3D]">03</span>
+              </div>
+              <div class="lg:col-span-6">
+                <h3 class="text-2xl font-bold text-[#202A25] sm:text-3xl">Baca hasil</h3>
+                <p class="mt-3 max-w-lg text-base leading-relaxed text-[#405047]">
+                  Lihat kategori, estimasi confidence, dan informasi penanganan. Hasil adalah panduan awal, bukan jaminan identifikasi sempurna.
+                </p>
+              </div>
+              <div class="flex items-center justify-center rounded-xl bg-white p-4 lg:col-span-4">
+                <img
+                  src="./assets/images/langkah-3.png"
+                  alt="Membaca hasil prediksi"
+                  width="212"
+                  height="175"
+                  loading="lazy"
+                  class="h-40 w-auto object-contain"
+                />
+              </div>
+            </li>
           </ol>
         </div>
       </section>
 
-      <section id="artikel" class="bg-white py-16 sm:py-20" aria-labelledby="articles-title">
+      <!-- 5. ARTIKEL & TIM: Editorial Magazine Hierarchy (Lead Story + Stacked Secondary Stories + Colophon Strip) -->
+      <section id="artikel" class="bg-white py-16 sm:py-24 lg:py-28" aria-labelledby="articles-title">
         <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <p class="text-sm font-semibold text-[#244C3D]">Artikel pilihan</p><h2 id="articles-title" class="mt-3 max-w-2xl text-3xl font-bold text-[#202A25] sm:text-4xl">Pelajari kebiasaan pengelolaan sampah dari sumber lain.</h2>
-          <div class="mt-10 grid gap-8 md:grid-cols-3">
-            <article class="overflow-hidden border-t-4 border-[#244C3D] bg-[#F6F5EF]"><img src="./assets/images/artikel-1.jpg" alt="Sampah rumah tangga yang dipilah" width="348" height="200" loading="lazy" class="h-48 w-full object-cover" /><div class="p-5"><h3 class="text-lg font-bold">5 Cara Mudah Mengelola Sampah Rumah Tangga</h3><a href="https://www.detik.com/properti/tips-dan-panduan/d-7432145/5-cara-mengelola-sampah-rumah-tangga-yang-baik-biar-sehat" class="mt-4 inline-flex min-h-11 items-center font-semibold text-[#244C3D] underline underline-offset-4">Baca artikel</a></div></article>
-            <article class="overflow-hidden border-t-4 border-[#244C3D] bg-[#F6F5EF]"><img src="./assets/images/artikel-2.jpg" alt="Contoh sampah organik dan anorganik" width="348" height="198" loading="lazy" class="h-48 w-full object-cover" /><div class="p-5"><h3 class="text-lg font-bold">Perbedaan Sampah Organik dan Anorganik</h3><a href="https://dlh.bulelengkab.go.id/informasi/detail/artikel/pengertian-dan-pengelolaan-sampah-organik-dan-anorganik-13" class="mt-4 inline-flex min-h-11 items-center font-semibold text-[#244C3D] underline underline-offset-4">Baca artikel</a></div></article>
-            <article class="overflow-hidden border-t-4 border-[#244C3D] bg-[#F6F5EF]"><img src="./assets/images/artikel-3.jpg" alt="Kebiasaan kecil untuk lingkungan" width="352" height="202" loading="lazy" class="h-48 w-full object-cover" /><div class="p-5"><h3 class="text-lg font-bold">Kebiasaan Kecil yang Berdampak untuk Bumi</h3><a href="https://www.fimela.com/lifestyle/read/5565022/7-hal-kecil-yang-berdampak-besar-untuk-bumi-lakukan-sekarang" class="mt-4 inline-flex min-h-11 items-center font-semibold text-[#244C3D] underline underline-offset-4">Baca artikel</a></div></article>
+          <div class="max-w-2xl" data-reveal>
+            <p class="text-sm font-semibold tracking-wide text-[#244C3D]">04 / Bacaan Pilihan</p>
+            <h2 id="articles-title" class="home-section-title mt-3 font-bold text-[#202A25]">
+              Pelajari kebiasaan pengelolaan sampah dari sumber lain.
+            </h2>
           </div>
-          <div class="mt-12 flex flex-col items-start justify-between gap-5 border-t border-[#D7DED5] pt-8 sm:flex-row sm:items-center"><div><p class="font-bold text-[#202A25]">Dibuat oleh tim CC25-CF125</p><p class="mt-1 text-sm text-[#526159]">Lihat anggota tim dan teknologi yang digunakan dalam proyek TrashGu.</p></div><a href="./tim-teknologi.html" class="inline-flex min-h-11 items-center font-semibold text-[#244C3D] underline underline-offset-4">Tim &amp; Teknologi</a></div>
+
+          <div class="mt-10 grid gap-10 lg:grid-cols-12 lg:gap-12">
+            <!-- Lead Editorial Article -->
+            <article class="home-article-card flex flex-col justify-between border-t-4 border-[#244C3D] bg-[#F6F5EF] lg:col-span-7" data-reveal>
+              <div>
+                <div class="home-article-media overflow-hidden">
+                  <img
+                    src="./assets/images/artikel-1.jpg"
+                    alt="Sampah rumah tangga yang dipilah"
+                    width="348"
+                    height="200"
+                    loading="lazy"
+                    class="h-60 w-full object-cover sm:h-80"
+                  />
+                </div>
+                <div class="p-6 sm:p-8">
+                  <p class="text-xs font-semibold tracking-wide text-[#244C3D]">Panduan Rumah Tangga · detik.com</p>
+                  <h3 class="mt-3 text-2xl font-bold leading-snug text-[#202A25] sm:text-3xl">
+                    5 Cara Mudah Mengelola Sampah Rumah Tangga
+                  </h3>
+                  <p class="mt-3 text-base leading-relaxed text-[#405047]">
+                    Langkah praktis memulai pemilahan sampah harian dari dapur dan area rumah tangga agar lebih bersih dan teratur.
+                  </p>
+                </div>
+              </div>
+              <div class="border-t border-[#D7DED5] px-6 py-4 sm:px-8">
+                <a
+                  href="https://www.detik.com/properti/tips-dan-panduan/d-7432145/5-cara-mengelola-sampah-rumah-tangga-yang-baik-biar-sehat"
+                  class="inline-flex min-h-11 items-center font-bold text-[#244C3D] underline decoration-2 underline-offset-4 hover:text-[#163329]"
+                >
+                  Baca artikel lengkap
+                </a>
+              </div>
+            </article>
+
+            <!-- Secondary Stacked Editorial Articles -->
+            <div class="flex flex-col justify-start divide-y divide-[#D7DED5] border-y border-[#D7DED5] lg:col-span-5">
+              <article class="home-article-card grid gap-4 py-6 sm:grid-cols-[9rem_1fr] sm:items-start" data-reveal>
+                <div class="home-article-media overflow-hidden rounded-lg">
+                  <img
+                    src="./assets/images/artikel-2.jpg"
+                    alt="Contoh sampah organik dan anorganik"
+                    width="348"
+                    height="198"
+                    loading="lazy"
+                    class="h-44 w-full object-cover sm:h-32"
+                  />
+                </div>
+                <div>
+                  <p class="text-xs font-semibold tracking-wide text-[#244C3D]">Dasar Pemilahan · DLH Buleleng</p>
+                  <h3 class="mt-1.5 text-xl font-bold leading-snug text-[#202A25]">
+                    Perbedaan Sampah Organik dan Anorganik
+                  </h3>
+                  <a
+                    href="https://dlh.bulelengkab.go.id/informasi/detail/artikel/pengertian-dan-pengelolaan-sampah-organik-dan-anorganik-13"
+                    class="mt-3 inline-flex min-h-11 items-center text-sm font-bold text-[#244C3D] underline decoration-2 underline-offset-4 hover:text-[#163329]"
+                  >
+                    Baca artikel
+                  </a>
+                </div>
+              </article>
+
+              <article class="home-article-card grid gap-4 py-6 sm:grid-cols-[9rem_1fr] sm:items-start" data-reveal>
+                <div class="home-article-media overflow-hidden rounded-lg">
+                  <img
+                    src="./assets/images/artikel-3.jpg"
+                    alt="Kebiasaan kecil untuk lingkungan"
+                    width="352"
+                    height="202"
+                    loading="lazy"
+                    class="h-44 w-full object-cover sm:h-32"
+                  />
+                </div>
+                <div>
+                  <p class="text-xs font-semibold tracking-wide text-[#244C3D]">Kebiasaan Harian · Fimela</p>
+                  <h3 class="mt-1.5 text-xl font-bold leading-snug text-[#202A25]">
+                    Kebiasaan Kecil yang Berdampak untuk Bumi
+                  </h3>
+                  <a
+                    href="https://www.fimela.com/lifestyle/read/5565022/7-hal-kecil-yang-berdampak-besar-untuk-bumi-lakukan-sekarang"
+                    class="mt-3 inline-flex min-h-11 items-center text-sm font-bold text-[#244C3D] underline decoration-2 underline-offset-4 hover:text-[#163329]"
+                  >
+                    Baca artikel
+                  </a>
+                </div>
+              </article>
+            </div>
+          </div>
+
+          <!-- Editorial Team Colophon Strip -->
+          <div
+            class="mt-14 flex flex-col items-start justify-between gap-6 rounded-2xl border border-[#244C3D]/20 bg-[#ECEAE0] p-6 sm:flex-row sm:items-center sm:p-8"
+            data-reveal
+          >
+            <div>
+              <p class="text-xs font-semibold tracking-wide text-[#244C3D]">Proyek Coding Camp 2025 · DBS Foundation</p>
+              <p class="mt-1.5 text-xl font-bold text-[#202A25]">Dibuat oleh tim CC25-CF125</p>
+              <p class="mt-1 max-w-xl text-sm leading-relaxed text-[#405047]">
+                Lihat anggota tim pengembang dan teknologi yang digunakan dalam membangun aplikasi TrashGu.
+              </p>
+            </div>
+            <a
+              href="./tim-teknologi.html"
+              class="home-cta-primary inline-flex min-h-12 shrink-0 items-center justify-center rounded-lg border-2 border-[#244C3D] bg-[#F6F5EF] px-6 py-3 font-bold text-[#244C3D] hover:bg-[#244C3D] hover:text-white"
+            >
+              Tim &amp; Teknologi
+            </a>
+          </div>
         </div>
       </section>
     </main>
 
-    <footer class="border-t border-[#315C4B] bg-[#244C3D] py-8 text-center text-white/90"><div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8"><p class="text-sm">&copy; 2025 TrashGu | CC25-CF125. All rights reserved.</p></div></footer>
-    <button id="scrollToTopBtn" type="button" aria-label="Kembali ke atas" class="visibility-hidden fixed bottom-6 right-6 hidden h-12 w-12 items-center justify-center rounded-full bg-[#244C3D] text-white opacity-0 shadow-lg hover:bg-[#18392D] sm:bottom-8 sm:right-8">
-      <svg class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 15l7-7 7 7"></path></svg>
-    </button>
-    <script>
-      document.addEventListener('DOMContentLoaded', () => {
-        const mobileMenuButton = document.getElementById('mobile-menu-button');
-        const mobileMenu = document.getElementById('mobile-menu');
-        const profileButton = document.getElementById('user-profile-button');
-        const profileMenu = document.getElementById('user-profile-dropdown');
+    <footer class="border-t border-[#2D5546] bg-[#163329] py-12 text-[#E8F0E7]">
+      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col items-start justify-between gap-8 border-b border-white/15 pb-8 md:flex-row md:items-center">
+          <div>
+            <p class="text-xl font-bold tracking-tight text-white">TrashGu</p>
+            <p class="mt-1 text-sm text-[#DDE8DB]">Sort Better, Live Cleaner.</p>
+          </div>
+          <nav class="flex flex-wrap gap-x-6 gap-y-2 text-sm font-medium" aria-label="Navigasi footer">
+            <a href="./index.html" class="inline-flex min-h-11 items-center text-[#E8F0E7] underline-offset-4 hover:text-white hover:underline">Beranda</a>
+            <a href="./klasifikasi.html" class="inline-flex min-h-11 items-center text-[#E8F0E7] underline-offset-4 hover:text-white hover:underline">Klasifikasi</a>
+            <a href="./tim-teknologi.html" class="inline-flex min-h-11 items-center text-[#E8F0E7] underline-offset-4 hover:text-white hover:underline">Tim &amp; Teknologi</a>
+            <a href="./login.html" class="inline-flex min-h-11 items-center text-[#E8F0E7] underline-offset-4 hover:text-white hover:underline">Masuk</a>
+            <a href="./registrasi.html" class="inline-flex min-h-11 items-center text-[#E8F0E7] underline-offset-4 hover:text-white hover:underline">Daftar</a>
+          </nav>
+        </div>
+        <p class="mt-6 text-sm text-[#DDE8DB]">&copy; 2025 TrashGu | CC25-CF125. All rights reserved.</p>
+      </div>
+    </footer>
 
-        mobileMenuButton?.addEventListener('click', () => {
-          setTimeout(() => {
-            const isOpen = !mobileMenu.classList.contains('hidden');
-            mobileMenuButton.setAttribute('aria-expanded', String(isOpen));
-            mobileMenuButton.setAttribute('aria-label', isOpen ? 'Tutup navigasi' : 'Buka navigasi');
-          }, 0);
-        });
-        profileButton?.addEventListener('click', () => {
-          setTimeout(() => profileButton.setAttribute('aria-expanded', String(!profileMenu.classList.contains('hidden'))), 0);
-        });
-        document.addEventListener('keydown', (event) => {
-          if (event.key !== 'Escape') return;
-          if (mobileMenu && !mobileMenu.classList.contains('hidden')) {
-            mobileMenu.classList.add('hidden');
-            mobileMenuButton?.setAttribute('aria-expanded', 'false');
-            mobileMenuButton?.focus();
-          }
-          if (profileMenu && !profileMenu.classList.contains('hidden')) {
-            profileMenu.classList.add('hidden');
-            profileButton?.setAttribute('aria-expanded', 'false');
-            profileButton?.focus();
-          }
-        });
-      });
+    <button
+      id="scrollToTopBtn"
+      type="button"
+      aria-label="Kembali ke atas"
+      class="visibility-hidden fixed bottom-6 right-6 z-30 hidden inline-flex h-12 w-12 items-center justify-center rounded-full border border-white/25 bg-[#244C3D] text-white opacity-0 shadow-lg hover:bg-[#163329] sm:bottom-8 sm:right-8"
+    >
+      <svg class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 15l7-7 7 7"></path>
+      </svg>
+    </button>
+
+    <script>
+      // Homepage renders deterministically without post-load opacity hiding.
     </script>
   </body>
 </html>

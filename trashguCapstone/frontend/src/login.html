@@ -5,37 +5,37 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>TrashGu - Masuk</title>
   </head>
-  <body class="bg-[#F6F5EF]">
+  <body class="trashgu-ui font-sans bg-[#F6F5EF] text-[#202A25]">
     <main class="min-h-screen lg:grid lg:grid-cols-2">
-      <section class="login-editorial-panel relative flex min-h-64 flex-col justify-between overflow-hidden px-5 py-6 text-white sm:min-h-72 sm:px-10 sm:py-8 lg:min-h-screen lg:px-12 lg:py-10 xl:px-16">
+      <section class="login-editorial-panel relative flex flex-col justify-between overflow-hidden px-5 py-4 text-white sm:min-h-64 sm:px-10 sm:py-8 lg:min-h-screen lg:px-12 lg:py-10 xl:px-16" aria-labelledby="editorial-heading">
         <div class="relative z-10">
           <a href="./index.html" class="inline-flex min-h-11 items-center rounded-md bg-white px-3 py-2 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white" aria-label="Kembali ke beranda TrashGu">
-            <img src="./assets/images/logo.png" alt="TrashGu" class="h-9 w-auto sm:h-10" />
+            <img src="./assets/images/logo.png" alt="TrashGu" width="160" height="53" class="h-8 w-auto sm:h-10" />
           </a>
         </div>
 
-        <div class="relative z-10 mt-12 max-w-xl lg:mt-auto lg:pb-6">
-          <p class="mb-3 text-sm font-semibold tracking-wide text-[#DDE8DB]">Kenali, pilah, dan kelola</p>
-          <p id="editorial-heading" class="max-w-lg text-3xl font-bold leading-tight sm:text-4xl lg:text-5xl">
+        <div class="relative z-10 mt-4 max-w-xl sm:mt-10 lg:mt-auto lg:pb-6">
+          <p class="mb-1.5 text-xs font-semibold tracking-wide text-[#DDE8DB] sm:mb-3 sm:text-sm">Kenali, pilah, dan kelola</p>
+          <p id="editorial-heading" class="max-w-lg text-2xl font-bold leading-tight sm:text-4xl lg:text-5xl">
             Kenali sampah.<br />Mulai dari sini.
           </p>
-          <p class="mt-4 max-w-md text-base leading-relaxed text-white/90 sm:text-lg">
+          <p class="mt-2 max-w-md text-sm leading-snug text-white/90 sm:mt-4 sm:text-lg sm:leading-relaxed">
             Langkah sederhana menuju kebiasaan pemilahan yang lebih baik.
           </p>
         </div>
       </section>
 
-      <section class="flex items-center bg-[#F6F5EF] px-5 py-10 sm:px-10 sm:py-14 lg:px-12 xl:px-20">
+      <section class="flex items-center bg-[#F6F5EF] px-5 py-6 sm:px-10 sm:py-14 lg:px-12 xl:px-20" aria-labelledby="login-heading">
         <div class="mx-auto w-full max-w-md">
-          <div class="mb-8">
-            <p class="mb-2 text-sm font-semibold text-[#244C3D]">Selamat datang kembali</p>
-            <h1 class="text-3xl font-bold tracking-tight text-[#202A25] sm:text-4xl">Masuk ke TrashGu</h1>
-            <p class="mt-3 max-w-sm leading-relaxed text-[#526159]">
+          <div class="mb-5 sm:mb-8">
+            <p class="mb-1.5 text-sm font-semibold text-[#244C3D] sm:mb-2">Selamat datang kembali</p>
+            <h1 id="login-heading" class="text-2xl font-bold tracking-tight text-[#202A25] sm:text-4xl">Masuk ke TrashGu</h1>
+            <p class="mt-2 max-w-sm text-sm leading-relaxed text-[#526159] sm:mt-3 sm:text-base">
               Lanjutkan klasifikasi dan lihat kembali riwayat pemilahan Anda.
             </p>
           </div>
 
-          <form id="loginForm" class="space-y-5" novalidate>
+          <form id="loginForm" class="space-y-4 sm:space-y-5" novalidate>
             <div>
               <label for="login-identifier" class="mb-2 block text-sm font-semibold text-[#202A25]">Nama pengguna atau email</label>
               <div class="relative">
@@ -103,8 +103,6 @@
       const loginSpinner = document.getElementById('loginSpinner');
       const passwordToggleLogin = document.getElementById('toggle-password-login');
 
-      let passwordLoginToggleTimeout;
-
       function setPasswordVisibilityLogin(isVisible, input, openIcon, closedIcon) {
         input.type = isVisible ? 'text' : 'password';
         openIcon.classList.toggle('hidden', isVisible);
@@ -113,20 +111,13 @@
         passwordToggleLogin.setAttribute('aria-label', isVisible ? 'Sembunyikan kata sandi' : 'Tampilkan kata sandi');
       }
 
-      function togglePasswordVisibilityLogin(inputId, openIconId, closedIconId, timeoutDuration = 2000) {
+      function togglePasswordVisibilityLogin(inputId, openIconId, closedIconId) {
         const input = document.getElementById(inputId);
         const openIcon = document.getElementById(openIconId);
         const closedIcon = document.getElementById(closedIconId);
+        if (!input || !openIcon || !closedIcon) return;
         const isVisible = input.type === 'password';
-
-        clearTimeout(passwordLoginToggleTimeout);
         setPasswordVisibilityLogin(isVisible, input, openIcon, closedIcon);
-
-        if (isVisible) {
-          passwordLoginToggleTimeout = setTimeout(() => {
-            setPasswordVisibilityLogin(false, input, openIcon, closedIcon);
-          }, timeoutDuration);
-        }
       }
 
       passwordToggleLogin.addEventListener('click', () => {
